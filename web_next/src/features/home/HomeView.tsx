@@ -6,7 +6,8 @@ import { ClientStories } from './template/ClientStories';
 import { MaterialBrands } from './template/MaterialBrands';
 import { Stats } from './template/Stats';
 import { WhatWeDo } from './template/WhatWeDo';
-import { SelectedWorkPlaceholder, WorkflowPlaceholder } from './template/Placeholder';
+import { SelectedWorkPlaceholder } from './template/Placeholder';
+import { Workflow } from './template/Workflow';
 import { Consultation } from './template/Consultation';
 import { Testimonial } from './template/Testimonial';
 import { useHomeSections } from '@/hooks/useHomeSections';
@@ -48,7 +49,7 @@ export function HomeView() {
       {on('trust') && <MaterialBrands />}
       <Stats />
       {on('services-index') && <WhatWeDo />}
-      <WorkflowPlaceholder />
+      <Workflow />
       <Consultation />
       <SelectedWorkPlaceholder />
       {on('testimonials') && <Testimonial />}

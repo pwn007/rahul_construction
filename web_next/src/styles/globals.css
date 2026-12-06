@@ -3802,3 +3802,74 @@ html.snapnav-stage [data-nav-surface] {
   .ht-service-cta:hover, .ht-service-cta:focus-visible,
   .ht-service-card:hover .ht-icon, .ht-service-card:focus-within .ht-icon { transform: none; }
 }
+
+/* How we work (template/Workflow.tsx, 6 Dec 2026): the model's ground, its
+   layers coming in step by step, and the line that times each step. Light
+   since 6 Dec (user): the phone hero's mist and iso grid, not the design's navy. */
+.wf-ground { background-color: #f5f8fc; }
+.wf-stage {
+  background: radial-gradient(120% 90% at 55% 40%, #ffffff 0%, #f3f7fc 60%, #e9f0f9 100%);
+}
+.wf-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(30deg, rgba(3, 9, 78, 0.05) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(3, 9, 78, 0.05) 1px, transparent 1px);
+  background-size: 48px 28px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  mask-image: radial-gradient(closest-side, #000 40%, transparent);
+}
+.wf-l {
+  opacity: 0;
+  transform: translateY(-14px);
+  transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wf-l.on {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--d, 0ms);
+}
+.wf-rise {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wf-l.on .wf-rise {
+  transform: none;
+  transition-delay: var(--d, 0ms);
+}
+.wf-hot-line {
+  stroke: rgba(3, 9, 78, 0.25);
+  transition: stroke 0.5s;
+}
+.wf-l.hot .wf-hot-line { stroke: #0be; }
+.wf-glass {
+  fill: #1d3283;
+  stroke: #0be;
+  stroke-opacity: 0.55;
+  stroke-width: 0.8;
+}
+@keyframes wf-bob { 50% { transform: translateY(-6px); } }
+.wf-bob { animation: wf-bob 3.2s ease-in-out infinite; }
+@keyframes wf-wave { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+.wf-wave { animation: wf-wave 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.25s); }
+@keyframes wf-blink { 50% { opacity: 0.2; } }
+.wf-blink { animation: wf-blink 1s steps(1) infinite; }
+.wf-panel { transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes wf-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.wf-bar {
+  background: #0be;
+  transform-origin: left;
+  animation-name: wf-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes wf-swap { from { opacity: 0; transform: translateY(8px); } }
+.wf-swap { animation: wf-swap 0.45s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .wf-l, .wf-rise, .wf-panel, .wf-hot-line { transition: none; }
+  .wf-bob, .wf-wave, .wf-blink, .wf-swap { animation: none; }
+}

@@ -65,12 +65,13 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
 
 /** The client's section label: a short cyan rule, then the words. Their class has
     no phone size (1.05vw is 4px on a phone); 12px is their other small labels'. */
-export function Eyebrow({ children, light }: { children: ReactNode; light?: boolean }) {
+export function Eyebrow({ children, light, className }: { children: ReactNode; light?: boolean; className?: string }) {
   return (
     <p
       className={cn(
         'flex items-center gap-1 font-[Poppins] text-[calc(1.05*var(--ht-vw))] tracking-[0.15em] text-navy-800 max-lg:text-xs',
         light && 'font-light',
+        className,
       )}
     >
       <span className="inline-block h-px w-3 bg-cyan-500" />

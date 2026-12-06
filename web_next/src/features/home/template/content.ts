@@ -1,4 +1,5 @@
 import { ROUTES } from '@/constants/routes';
+import { PROCESS_STEPS } from '@/constants/site';
 
 /*
  * Every word of the home page, as the client's Figma Make design prints it
@@ -80,8 +81,55 @@ export const WHAT_WE_DO = {
   ],
 };
 
-/* The two holding bands — words only, until the client designs them. */
-export const WORKFLOW_PLACEHOLDER = ['WORK FLOW', 'HOW WE WORK', 'UNDER DISCUSSION'];
+/*
+ * How we work (client, 6 Dec 2026: "visual representation"), in the band the
+ * design held as "WORK FLOW / HOW WE WORK / UNDER DISCUSSION". Titles and
+ * descriptions are the six PROCESS_STEPS everything else prints; the flow,
+ * the points and the scene captions are written only from what the site
+ * already says (FAQ: live camera, weekly photo report, client portal, twelve
+ * months from handover; services: BOQ tracking, milestone audits, Vastu in
+ * the first planning cycle).
+ */
+const WORKFLOW_DETAIL = [
+  {
+    flow: ['Listen', 'Study the plot', 'Brief'],
+    points: ['Your requirements, lifestyle and goals talked through', 'Plot size, facing and surroundings noted', 'All of it written down before a line is drawn'],
+    scene: 'The plot, marked out',
+  },
+  {
+    flow: ['Plan', 'Vastu', 'Sign-off'],
+    points: ['2D/3D floor plans and exterior elevations', 'Vastu placed in the first planning cycle, not patched in later', 'Drawings signed off by you before anything goes to site'],
+    scene: 'The plan, drawn on the plot',
+  },
+  {
+    flow: ['Civil', 'MEPF', 'Interiors'],
+    points: ['Structure, services and interiors run as one system', 'BOQ, budget and materials tracked line by line', 'Quality audited at every milestone'],
+    scene: 'Frame and slabs, rising',
+  },
+  {
+    flow: ['Weekly report', 'Live camera', 'Client portal'],
+    points: ['A photo report from site every week', 'Live camera access to your site from anywhere', 'Milestones, documents and payments in one portal'],
+    scene: 'Walls going up, on camera',
+  },
+  {
+    flow: ['Snagging', 'Checklist', 'Keys'],
+    points: ['Snag list walked with you and closed', 'Every checklist item cleared and signed', 'Keys and handover documents in your hand'],
+    scene: 'Finished, keys in hand',
+  },
+  {
+    flow: ['Move in', '12 months', 'Same number'],
+    points: ['Twelve months of service from handover, at no cost', 'Plumbing, electrical, waterproofing and fittings covered', 'The same phone number, the same team'],
+    scene: 'Lived in, still looked after',
+  },
+] as const;
+
+export const WORKFLOW = {
+  eyebrow: 'HOW WE WORK',
+  title: ['Six simple steps, ', 'from vision to keys.'],
+  steps: PROCESS_STEPS.map((step, i) => ({ ...step, ...WORKFLOW_DETAIL[i]! })),
+};
+
+/* The holding band — words only, until the client designs it. */
 export const SELECTED_WORK_PLACEHOLDER = 'SELECTED WORK';
 
 export const CONSULTATION = {
