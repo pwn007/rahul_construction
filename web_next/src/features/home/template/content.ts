@@ -21,18 +21,22 @@ export const HERO = {
   title: ['We Design The Look.', 'We Build The Strength.'],
   accent: 'We Engineer The Heartbeat.',
   sub: 'From blueprint to final handover-complete home building with zero daily stress.',
-  primary: { label: 'BOOK FREE CONSULTATION', href: '#consultation' },
-  secondary: { label: 'VIEW MEPF', href: ROUTES.service('mepf-consultancy') },
+  /* Phones only (client, 2 Dec 2026): the hero reads like the 06 Isometric concept. */
+  tagline: 'One System. One Team. One Responsibility.',
+  subPhone: 'From blueprint to final handover — complete home building with zero daily stress.',
+  /* Title case here; desktop shows them in capitals, as the Figma design does. */
+  primary: { label: 'Book Free Consultation', href: '#consultation' },
+  secondary: { label: 'View MEPF', href: ROUTES.service('mepf-consultancy') },
   image: { src: '/images/home/hero-bedroom.webp', width: 1890, height: 1786, alt: 'Luxury bedroom interior' },
 };
 
 export const BRANDS = {
   title: 'WE BUILD WITH MATERIAL YOU ALREADY TRUST',
   logos: [
-    { name: 'JSW', src: '/images/home/jsw.png', w: 226, h: 123, height: 'h-[5.4vw]' },
-    { name: 'Kajaria', src: '/images/home/kajaria.png', w: 294, h: 152, height: 'h-[5.6vw]' },
-    { name: 'Ambuja Cement', src: '/images/home/ambuja.png', w: 130, h: 160, height: 'h-[6vw]' },
-    { name: 'Tata Steel', src: '/images/home/tata.png', w: 449, h: 81, height: 'h-[4.4vw]' },
+    { name: 'JSW', src: '/images/home/jsw.png', w: 226, h: 123, height: 'h-[calc(4.2*var(--ht-vw))] max-md:h-[30px]' },
+    { name: 'Kajaria', src: '/images/home/kajaria.png', w: 294, h: 152, height: 'h-[calc(5*var(--ht-vw))] max-md:h-[36px]' },
+    { name: 'Ambuja Cement', src: '/images/home/ambuja.png', w: 130, h: 160, height: 'h-[calc(6.6*var(--ht-vw))] max-md:h-[48px]' },
+    { name: 'Tata Steel', src: '/images/home/tata.png', w: 449, h: 81, height: 'h-[calc(2.2*var(--ht-vw))] max-md:h-[16px]' },
   ],
 };
 

@@ -1,120 +1,178 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { resolveVideo } from '@/components/common/VideoLightbox';
 import { useClientVideos } from '@/hooks/useClientVideos';
+import { cn } from '@/lib/cn';
 import { ClientStoryPlayer } from '../sections/ClientStoryPlayer';
-import { Chevron } from './icons';
-import { Eyebrow, Reveal } from './reveal';
+import { Reveal } from './reveal';
 
-const arrow =
-  'grid size-[3.7vw] place-items-center rounded-full bg-cyan-500 text-white transition duration-300 hover:scale-110 hover:bg-navy-800 active:scale-95 max-lg:size-10';
+/* Where a card sits for its distance from the centre one: the 06 Isometric
+   concept's tilted carousel (client, 3 Dec 2026). The centre card is larger
+   and flat; one step out is turned 28° and scaled .92; two steps 36° and .82,
+   fainter. Further cards wait behind, invisible. The perspective sits in each
+   card's own transform, not on the row: WebKit's headless paint drew a parent's
+   `perspective` flat, so this is the form verified in both engines. Phones show
+   only the centre and one either side, peeking in at the edges.
+
+   Every length is in `--cs`, the concept's px. From lg it shrinks so the outer
+   cards, which reach 654 of them from the centre, end on the page's content
+   edge (47% of the frame), like every other band; below lg it is 1px. */
+const SLOT: Record<number, string> = {
+  0: 'left-[calc(50%-190*var(--cs))] top-0 h-[calc(540*var(--cs))] w-[calc(380*var(--cs))] z-[5] [transform:perspective(calc(1000*var(--cs)))_rotateY(0deg)_scale(1)] max-md:left-[calc(50%-135px)] max-md:h-[400px] max-md:w-[270px]',
+  [-1]: 'left-[calc(50%-470*var(--cs))] top-[calc(40*var(--cs))] h-[calc(460*var(--cs))] w-[calc(330*var(--cs))] z-[4] opacity-[.92] [transform:perspective(calc(1000*var(--cs)))_rotateY(28deg)_scale(.92)] max-md:left-[-150px] max-md:h-[340px] max-md:w-[240px]',
+  1: 'left-[calc(50%+140*var(--cs))] top-[calc(40*var(--cs))] h-[calc(460*var(--cs))] w-[calc(330*var(--cs))] z-[4] opacity-[.92] [transform:perspective(calc(1000*var(--cs)))_rotateY(-28deg)_scale(.92)] max-md:left-[calc(100%-100px)] max-md:h-[340px] max-md:w-[240px]',
+  [-2]: 'left-[calc(50%-700*var(--cs))] top-[calc(40*var(--cs))] h-[calc(460*var(--cs))] w-[calc(330*var(--cs))] z-[3] opacity-60 [transform:perspective(calc(1000*var(--cs)))_rotateY(36deg)_scale(.82)] max-md:pointer-events-none max-md:opacity-0',
+  2: 'left-[calc(50%+370*var(--cs))] top-[calc(40*var(--cs))] h-[calc(460*var(--cs))] w-[calc(330*var(--cs))] z-[3] opacity-60 [transform:perspective(calc(1000*var(--cs)))_rotateY(-36deg)_scale(.82)] max-md:pointer-events-none max-md:opacity-0',
+};
+const HIDDEN =
+  'left-[calc(50%-165*var(--cs))] top-[calc(40*var(--cs))] h-[calc(460*var(--cs))] w-[calc(330*var(--cs))] z-[1] opacity-0 pointer-events-none [transform:perspective(calc(1000*var(--cs)))_rotateY(0deg)_scale(.7)]';
 
 /**
- * The design's client stories, filled with the real ones (22 Nov 2026): the
- * recorded testimonials from Admin → Client videos, as the old home page's
- * band had them. Cards two to a view in a native scroller with snap points
- * (so a finger or trackpad turns it too), the arrows either side of a bar
- * whose navy half travels with the scroll; a card opens the site's own
- * full-screen player (`ClientStoryPlayer`) on its film.
+ * Client stories (3 Dec 2026, client): the 06 Isometric concept's tilted
+ * carousel, without the cyan block the concept puts behind the centre card,
+ * and in the site's own fonts. The films are the real ones from Admin →
+ * Client videos (rows with no playable URL dropped, sorted by order).
  *
- * Two things the design doesn't draw (user, 22 Nov 2026): no play icon — the
- * card looks as designed and the pointer says it opens — and a soft dark fade
- * under the name, because real posters can be bright (an orange wall measured
- * ~165 under the white type) where the design's dummy was dark.
- *
- * The design softens the band with two `blur(120px)` circles; on iPhone a
- * blur that size blanked whole pages (Oct 2026), so they are the same glows
- * drawn as radial gradients, with no filter — each box grown by the blur's
- * 240px reach, the stops following a disc blurred at that radius.
+ * It turns in a ring. A tap on a side card brings it to the centre, a tap on
+ * the centre card opens the site's full-screen player (`ClientStoryPlayer`), a
+ * sideways swipe or the arrow keys turn it, and the diamonds under it jump.
  */
 export function ClientStories() {
   const raw = useClientVideos();
 
-  /* As the old band: a row with no playable URL would open a player with nothing in it. */
   const videos = useMemo(
     () => raw.filter((v) => v.videoUrl && resolveVideo(v.videoUrl)).sort((a, b) => a.order - b.order),
     [raw],
   );
-  const any = videos.length > 0;
+  const n = videos.length;
 
-  const track = useRef<HTMLDivElement>(null);
-  const [prog, setProg] = useState(0);
+  /* The design opens on the second film, with one either side. */
+  const [active, setActive] = useState(1);
   const [playing, setPlaying] = useState<number | null>(null);
   const close = useCallback(() => setPlaying(null), []);
+  const cur = n ? ((active % n) + n) % n : 0;
+  const go = useCallback((d: number) => setActive((a) => a + d), []);
 
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    const f = () => setProg(el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth));
-    el.addEventListener('scroll', f, { passive: true });
-    return () => el.removeEventListener('scroll', f);
-  }, [any]);
-
-  const slide = (d: number) => {
-    const el = track.current;
-    const card = el?.firstElementChild as HTMLElement | null;
-    if (el && card) el.scrollBy({ left: d * card.offsetWidth * 1.02, behavior: 'smooth' });
+  /* A swipe is a horizontal drag of 40px or more; anything shorter is a tap. */
+  const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const down = (e: PointerEvent) => {
+    drag.current = { x: e.clientX, y: e.clientY, moved: false };
+  };
+  const up = (e: PointerEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - d.y)) {
+      d.moved = true;
+      go(dx < 0 ? 1 : -1);
+    }
+  };
+  const tap = (i: number, offset: number) => {
+    if (drag.current?.moved) return;
+    if (offset === 0) setPlaying(i);
+    else go(offset);
+  };
+  const keys = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowRight') go(1);
+    else if (e.key === 'ArrowLeft') go(-1);
+    else return;
+    e.preventDefault();
   };
 
-  if (!any) return null;
+  if (!n) return null;
 
   return (
-    <section data-section="client-stories" id="client-stories" aria-label="Client stories" className="relative mt-[7vw] overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-[calc(8%+240px)] top-[calc(10%-240px)] aspect-square w-[calc(40%+480px)] bg-[radial-gradient(closest-side,rgba(0,187,238,.19),rgba(0,187,238,.17)_30%,rgba(0,187,238,.1)_55%,rgba(0,187,238,.03)_78%,transparent)]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-[calc(8%+240px)] top-[calc(30%-240px)] aspect-square w-[calc(35%+480px)] bg-[radial-gradient(closest-side,rgba(3,9,78,.14),rgba(3,9,78,.13)_30%,rgba(3,9,78,.075)_55%,rgba(3,9,78,.02)_78%,transparent)]"
-      />
-      <div className="mx-[3%]">
-        <Reveal>
-          <Eyebrow>Client Stories</Eyebrow>
-        </Reveal>
-      </div>
-      <div ref={track} className="hide-scroll mt-[3vw] flex snap-x snap-mandatory gap-[0.8vw] overflow-x-auto px-[3%]">
-        {videos.map((v, i) => (
-          <article
-            key={v.id}
-            className="group relative aspect-[702/551] w-[calc((100%-0.8vw)/2)] shrink-0 snap-start overflow-hidden rounded-none bg-[#8a3d00] max-md:w-[88%]"
-          >
-            <img
-              src={v.poster}
-              width={702}
-              height={551}
-              alt=""
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-black/55 via-black/20 to-transparent" />
-            <div className="absolute bottom-[11%] left-0 pl-[0.2%] text-[1.55vw] font-light uppercase leading-snug tracking-wider text-white transition-transform duration-300 group-hover:-translate-y-2 max-lg:text-[0.875rem]">
-              {v.name}
-              <br />
-              {v.locality}
-            </div>
-            <button
-              type="button"
-              onClick={() => setPlaying(i)}
-              aria-label={`Play video from ${v.name}, ${v.locality}`}
-              className="absolute inset-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
-            />
-          </article>
-        ))}
-      </div>
-      <div className="mt-[2.6vw] flex items-center justify-center">
-        <button type="button" onClick={() => slide(-1)} aria-label="Previous stories" className={arrow}>
-          <Chevron dir="prev" />
-        </button>
-        <div className="relative h-[0.5vw] w-[3.7vw] bg-cyan-500 max-lg:h-1 max-lg:w-10" aria-hidden>
-          <div className="absolute inset-y-0 left-0 bg-navy-800 transition-all duration-300" style={{ width: `${50 - prog * 50}%` }} />
-          <div className="absolute inset-y-0 right-0 bg-navy-800 transition-all duration-300" style={{ width: `${prog * 50}%` }} />
+    <section data-section="client-stories" id="client-stories" aria-label="Client stories" className="relative overflow-hidden py-[120px] max-lg:py-[76px]">
+      {/* Only the tag (3 Dec 2026, client): the concept's heading "Stories from
+          finished homes." and its lede were taken out. */}
+      <div className="ht-frame">
+        <div className="mx-[3%] max-lg:mx-5">
+          <Reveal>
+            <p className="flex items-center gap-2.5 text-[0.8125rem] font-medium tracking-[0.04em] text-navy-800">
+              <i aria-hidden className="inline-block h-[18px] w-[18px] shrink-0 -skew-y-[30deg] bg-cyan-500" />
+              Client stories
+            </p>
+          </Reveal>
         </div>
-        <button type="button" onClick={() => slide(1)} aria-label="Next stories" className={arrow}>
-          <Chevron dir="next" />
-        </button>
       </div>
+
+      <div
+        role="group"
+        aria-roledescription="carousel"
+        aria-label="Client story films"
+        tabIndex={0}
+        onKeyDown={keys}
+        onPointerDown={down}
+        onPointerUp={up}
+        className="relative mt-10 h-[calc(560*var(--cs))] touch-pan-y select-none [--cs:1px] focus-visible:outline-none max-lg:mt-8 max-md:h-[470px] lg:[--cs:calc(47*var(--ht-vw)/654)]"
+      >
+        {videos.map((v, i) => {
+          let off = i - cur;
+          if (off > n / 2) off -= n;
+          else if (off < -n / 2) off += n;
+          const centre = off === 0;
+          return (
+            <button
+              key={v.id}
+              type="button"
+              tabIndex={Math.abs(off) <= 1 ? 0 : -1}
+              aria-hidden={Math.abs(off) > 2 || undefined}
+              aria-label={centre ? `Play video from ${v.name}, ${v.locality}` : `Show story from ${v.name}`}
+              onClick={() => tap(i, off)}
+              className={cn(
+                'absolute overflow-hidden rounded-[22px] bg-navy-800 text-left transition-all duration-500 ease-[cubic-bezier(.22,.61,.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-500',
+                centre ? 'shadow-[0_40px_80px_-30px_rgba(3,9,78,.7)]' : 'shadow-[0_30px_60px_-28px_rgba(3,9,78,.6)]',
+                SLOT[off] ?? HIDDEN,
+              )}
+              style={{ WebkitTapHighlightColor: 'transparent' } as CSSProperties}
+            >
+              <img src={v.poster} alt="" loading="lazy" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
+              <span aria-hidden className="absolute inset-0 bg-[linear-gradient(transparent_50%,rgba(3,9,78,.9))]" />
+              {v.duration && (
+                <span className="absolute left-[18px] top-[18px] z-[2] flex items-center gap-1.5 rounded-[10px] bg-white/90 px-2.5 py-[5px] text-xs font-medium text-navy-800">
+                  <svg aria-hidden viewBox="0 0 10 12" className="h-2.5 w-2.5 fill-current">
+                    <path d="M0 0l10 6-10 6z" />
+                  </svg>
+                  {v.duration}
+                </span>
+              )}
+              {centre && (
+                <span
+                  aria-hidden
+                  className="absolute inset-0 z-[3] m-auto grid size-[84px] rotate-45 place-items-center rounded-[24px] bg-white max-md:size-[72px] max-md:rounded-[20px]"
+                >
+                  <svg viewBox="0 0 20 24" className="ml-1 h-6 w-5 -rotate-45 fill-navy-800">
+                    <path d="M0 0l20 12L0 24z" />
+                  </svg>
+                </span>
+              )}
+              <span className="absolute inset-x-[22px] bottom-5 z-[2] block text-white">
+                <strong className="block text-[19px] font-semibold leading-tight max-md:text-[17px]">{v.name}</strong>
+                <span className="mt-1 block text-[13px] text-cyan-500">{v.locality}</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {n > 1 && (
+        <div className="mt-[18px] flex justify-center gap-2.5">
+          {videos.map((v, i) => (
+            <button
+              key={v.id}
+              type="button"
+              onClick={() => setActive(i)}
+              aria-label={`Story ${i + 1} of ${n}: ${v.name}`}
+              aria-current={i === cur || undefined}
+              className="grid size-6 place-items-center"
+            >
+              <i className={cn('block size-3.5 rotate-45 rounded-[3px] transition-colors duration-300', i === cur ? 'bg-cyan-500' : 'bg-[#DCE3EF]')} />
+            </button>
+          ))}
+        </div>
+      )}
+
       <ClientStoryPlayer videos={videos} index={playing} onIndex={setPlaying} onClose={close} />
     </section>
   );

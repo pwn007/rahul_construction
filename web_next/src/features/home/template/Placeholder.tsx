@@ -5,17 +5,18 @@ import { Reveal } from './reveal';
 
 /**
  * The design's two holding bands — "WORK FLOW / HOW WE WORK / UNDER
- * DISCUSSION" on navy and "SELECTED WORK" on white, set off-centre as drawn.
+ * DISCUSSION" on navy and "SELECTED WORK" on white, both centred (the second
+ * was off-centre in the design; centred 3 Dec 2026 to match the page).
  * Dummies, kept word for word until the client designs them.
  */
 export function WorkflowPlaceholder() {
   return (
     <section
       data-section="how-we-work"
-      className="mt-[2vw] grid h-[56vw] place-items-center bg-navy-800 text-center text-white max-lg:h-[60vw] max-lg:min-h-64"
+      className="mt-[calc(2*var(--ht-vw))] grid h-[calc(56*var(--ht-vw))] place-items-center bg-navy-800 text-center text-white max-lg:h-[calc(60*var(--ht-vw))] max-lg:min-h-64"
     >
       <Reveal>
-        <h2 className="font-[Inter] text-[4.8vw] font-light leading-[1.1] max-lg:text-[1.875rem]">
+        <h2 className="font-[Inter] text-[calc(4.8*var(--ht-vw))] font-light leading-[1.1] max-lg:text-[1.875rem]">
           {WORKFLOW_PLACEHOLDER.map((line, n) => (
             <span key={line}>
               {n > 0 && <br />}
@@ -30,9 +31,9 @@ export function WorkflowPlaceholder() {
 
 export function SelectedWorkPlaceholder() {
   return (
-    <section data-section="selected-work" className="pb-[15vw] pt-[9vw]">
+    <section data-section="selected-work" className="ht-frame pb-[calc(15*var(--ht-vw))] pt-[calc(9*var(--ht-vw))]">
       <Reveal>
-        <h2 className="ml-[27%] font-[Inter] text-[4.2vw] font-light text-navy-800 max-lg:ml-[3%] max-lg:text-3xl">{SELECTED_WORK_PLACEHOLDER}</h2>
+        <h2 className="mx-[3%] text-center font-[Inter] text-[calc(4.2*var(--ht-vw))] font-light text-navy-800 max-lg:mx-5 max-lg:text-3xl">{SELECTED_WORK_PLACEHOLDER}</h2>
       </Reveal>
     </section>
   );

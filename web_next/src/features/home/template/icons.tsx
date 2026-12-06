@@ -49,7 +49,7 @@ export function Chevron({ dir }: { dir: 'prev' | 'next' }) {
 
 export function QuoteGlyph({ className }: IconProps) {
   return (
-    <svg width="2.8vw" viewBox="0 0 40 30" className={className} aria-hidden>
+    <svg viewBox="0 0 40 30" className={className} style={{ width: 'calc(2.8 * var(--ht-vw))' }} aria-hidden>
       <path d="M0 14C0 5 5 0 14 0v4C9 5 8 8 8 11h8v19H0zM22 14C22 5 27 0 36 0v4c-5 1-6 4-6 7h8v19H22z" />
     </svg>
   );

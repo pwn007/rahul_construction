@@ -2,7 +2,7 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { Navbar, Footer, Preloader, StickyContactBar, CommandPalette, useCommandPalette } from '@/components/common';
+import { Navbar, Footer, Preloader, /* StickyContactBar, */ CommandPalette, useCommandPalette } from '@/components/common';
 // import { LeadOfferModal } from '@/features/lead/LeadOfferModal';
 import { ScrollProgress } from '@/components/motion';
 import { useLenisScroll, getLenis } from '@/hooks/useLenis';
@@ -78,9 +78,11 @@ export function SiteChrome({ children }: { children: ReactNode }) {
           {home ? <HomeFooter /> : <Footer />}
         </div>
       </div>
-      {/* No floating contact button since 25 Oct 2026 (client): Call and WhatsApp sit in
-          the bottom bar on phones, the home page included since Nov 2026. */}
-      <StickyContactBar />
+      {/* No floating contact button since 25 Oct 2026 (client). The phone bottom bar
+          (Call / WhatsApp) is switched off since 2 Dec 2026 (client); to bring it back,
+          uncomment this and restore the two 3.5rem floors in globals.css
+          (`.mepf-deck --deck-floor`, `.note-band --pile-floor`). */}
+      {/* <StickyContactBar /> */}
       {/* Rate-card popup disabled — it kept reopening on idle.
           Mounted once, above the routes, so the offer survives navigation and
           can never be rendered twice. See features/lead/useLeadOffer.ts. */}

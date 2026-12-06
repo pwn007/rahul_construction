@@ -32,17 +32,21 @@ export function Stats() {
       ref={ref}
       data-section="stats"
       aria-label="In numbers"
-      className="grid h-[19vw] grid-cols-2 items-center bg-navy-800 text-center text-white max-lg:h-auto max-lg:gap-y-8 max-lg:py-12 lg:grid-cols-4"
+      className="h-[calc(19*var(--ht-vw))] bg-navy-800 text-white max-lg:h-auto max-lg:py-12"
     >
-      {STATS.map((stat, n) => (
-        <div key={stat.label} className="transition-transform duration-300 hover:-translate-y-1">
-          <div className="text-[3.3vw] font-semibold leading-none max-lg:text-[2.25rem]">
-            <span ref={(el) => void (nums.current[n] = el)}>{stat.value}</span>
-            <span className="text-cyan-500">+</span>
-          </div>
-          <div className="mt-[0.3vw] whitespace-pre-line text-[1.3vw] leading-[1.15] max-lg:text-[0.75rem]">{stat.label}</div>
+      <div className="ht-frame h-full">
+        <div className="mx-[3%] grid h-full grid-cols-2 items-center text-center max-lg:mx-5 max-lg:gap-y-8 lg:grid-cols-4">
+          {STATS.map((stat, n) => (
+            <div key={stat.label} className="transition-transform duration-300 hover:-translate-y-1">
+              <div className="text-[calc(3.3*var(--ht-vw))] font-semibold leading-none max-lg:text-[2.25rem]">
+                <span ref={(el) => void (nums.current[n] = el)}>{stat.value}</span>
+                <span className="text-cyan-500">+</span>
+              </div>
+              <div className="mt-[calc(0.3*var(--ht-vw))] whitespace-pre-line text-[calc(1.3*var(--ht-vw))] leading-[1.15] max-lg:text-[0.75rem]">{stat.label}</div>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
     </section>
   );
 }

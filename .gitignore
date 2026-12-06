@@ -15,6 +15,7 @@ coverage/
 # Deploy bundles — env.server carries the production DB password and JWT
 # secret, and lives inside backend.zip too. Rebuilt on demand; never committed.
 /deploy
+/design-concepts
 backend/env.server
 
 # Uploaded media — server-side content, never in git

@@ -15,7 +15,7 @@ import { HeaderLogo } from './icons';
 import { LOGO_LINE } from './content';
 
 /* The design's nav item: uppercase navy words, a cyan rule growing under the one hovered. */
-const itemClass = 'group relative text-[1.2vw] uppercase text-navy-800';
+const itemClass = 'group relative text-[calc(1.2*var(--ht-vw))] uppercase text-navy-800';
 function Underline({ on }: { on: boolean }) {
   return (
     <span
@@ -71,51 +71,53 @@ export function HomeHeader() {
         )}
         onMouseLeave={() => setOpenMenu(null)}
       >
-        <div className="mx-[3%] flex h-[6.5vw] items-center justify-between border-b border-black/90 max-lg:h-16">
-          <Link href={ROUTES.home} className="group flex items-center gap-[1vw]" aria-label={`${SITE.name} — home`}>
-            <HeaderLogo className="h-[4.5vw] transition-transform duration-300 group-hover:scale-105 max-lg:h-10" />
-            <span className="text-[1.05vw] tracking-[0.2em] text-navy-800 max-lg:text-[10px]" aria-hidden>
-              {LOGO_LINE}
-            </span>
-          </Link>
-
-          <nav className="ml-[8vw] hidden gap-[4vw] lg:flex" aria-label="Main">
-            {nav.map((item) => (
-              <div key={item.label} onMouseEnter={() => setOpenMenu(item.children ? item.label : null)}>
-                {item.menuOnly ? (
-                  /* A heading, not a link — see the same branch in Navbar. */
-                  <button type="button" aria-expanded={openMenu === item.label} onClick={() => setOpenMenu(item.label)} className={itemClass}>
-                    {item.label}
-                    <Underline on={openMenu === item.label} />
-                  </button>
-                ) : (
-                  <Link href={item.href} className={itemClass}>
-                    {item.label}
-                    <Underline on={openMenu === item.label} />
-                  </Link>
-                )}
-              </div>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-1">
-            <Link href={cta?.href ?? ROUTES.estimator} aria-label={cta?.label ?? 'Get Estimate'} title={cta?.label ?? 'Get Estimate'}>
-              <img
-                src="/images/home/calc.png"
-                width={43}
-                height={53}
-                alt=""
-                className="h-[3.4vw] w-auto transition-transform duration-300 hover:-rotate-6 hover:scale-110 max-lg:h-8"
-              />
+        <div className="ht-frame">
+          <div className="mx-[3%] flex h-[calc(6.5*var(--ht-vw))] items-center justify-between border-b border-black/90 max-lg:mx-5 max-lg:h-16">
+            <Link href={ROUTES.home} className="group flex items-center gap-[calc(1*var(--ht-vw))]" aria-label={`${SITE.name} — home`}>
+              <HeaderLogo className="h-[calc(4.5*var(--ht-vw))] transition-transform duration-300 group-hover:scale-105 max-lg:h-10" />
+              <span className="text-[calc(1.05*var(--ht-vw))] tracking-[0.2em] text-navy-800 max-lg:text-[10px]" aria-hidden>
+                {LOGO_LINE}
+              </span>
             </Link>
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
-              className="-mr-2 flex size-10 items-center justify-center text-navy-800 lg:hidden"
-            >
-              <Menu className="size-[22px]" strokeWidth={1.75} />
-            </button>
+
+            <nav className="ml-[calc(8*var(--ht-vw))] hidden gap-[calc(4*var(--ht-vw))] lg:flex" aria-label="Main">
+              {nav.map((item) => (
+                <div key={item.label} onMouseEnter={() => setOpenMenu(item.children ? item.label : null)}>
+                  {item.menuOnly ? (
+                    /* A heading, not a link — see the same branch in Navbar. */
+                    <button type="button" aria-expanded={openMenu === item.label} onClick={() => setOpenMenu(item.label)} className={itemClass}>
+                      {item.label}
+                      <Underline on={openMenu === item.label} />
+                    </button>
+                  ) : (
+                    <Link href={item.href} className={itemClass}>
+                      {item.label}
+                      <Underline on={openMenu === item.label} />
+                    </Link>
+                  )}
+                </div>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-1">
+              <Link href={cta?.href ?? ROUTES.estimator} aria-label={cta?.label ?? 'Get Estimate'} title={cta?.label ?? 'Get Estimate'}>
+                <img
+                  src="/images/home/calc.png"
+                  width={43}
+                  height={53}
+                  alt=""
+                  className="h-[calc(3.4*var(--ht-vw))] w-auto transition-transform duration-300 hover:-rotate-6 hover:scale-110 max-lg:h-8"
+                />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                aria-label="Open menu"
+                className="-mr-2 flex size-10 items-center justify-center text-navy-800 lg:hidden"
+              >
+                <Menu className="size-[22px]" strokeWidth={1.75} />
+              </button>
+            </div>
           </div>
         </div>
 

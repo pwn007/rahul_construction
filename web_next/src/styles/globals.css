@@ -445,7 +445,9 @@
      ---------------------------------------------------------------- */
   .mepf-deck {
     --deck-step: 0.5rem;
-    --deck-floor: calc(3.5rem + env(safe-area-inset-bottom));
+    /* Was calc(3.5rem + env(safe-area-inset-bottom)) for the phone contact bar,
+       which is off since 2 Dec 2026 (SiteChrome.tsx). */
+    --deck-floor: 0px;
     --deck-h: calc(var(--deck-card-h) + var(--deck-last) * var(--deck-step));
     --deck-room: calc(100svh - var(--deck-floor));
     /* 0 when the pile fits with 0.5rem to spare at each end, -100000px when it
@@ -507,6 +509,8 @@
        (Showcase). Its 3.5rem and not the safe-area inset under it: the inset
        grows as Safari's toolbar slides away, and every parked note would
        drift with it. */
+    /* `--pile-floor` was 3.5rem on phones for the contact bar, off since 2 Dec 2026. */
+    --pile-floor: 0px;
     --pile-free: calc(var(--vh) * 100 - var(--pile-floor, 3.5rem) - var(--pile-h));
     /* Half of what is left, so the pile sits centred — while there is
        anything left. Where there is not (a phone held sideways, a short
@@ -3715,6 +3719,33 @@ html.snapnav-stage [data-nav-surface] {
   animation-delay: var(--fd, 0s);
 }
 
+/* Centred content (client, 3 Dec 2026, after the "A Jaipur contractor" concept's
+   1200px box). The template sizes everything in vw. `--ht-vw` is 1vw up to a
+   1224px-wide window and stops growing there, so on any wider screen the page
+   is the design exactly as it looks at 1224px. `.ht-frame` holds each band's
+   content to that width, centred; the bands' own backgrounds (navy, borders)
+   stay full width. Below 1224px nothing changes. */
+:root {
+  --ht-frame: 1224px;
+  --ht-vw: min(1vw, calc(var(--ht-frame) / 100));
+}
+.ht-frame {
+  width: 100%;
+  max-width: var(--ht-frame);
+  margin-inline: auto;
+}
+
+/* Phone hero (client, 2 Dec 2026): the 06 Isometric concept's mist ground and
+   faint 30°/150° iso grid. Desktop keeps the Figma white. */
+@media (max-width: 1023.98px) {
+  .ht-hero {
+    background-color: #f5f8fc;
+    background-image: linear-gradient(30deg, rgba(3, 9, 78, 0.045) 1px, transparent 1px),
+      linear-gradient(150deg, rgba(3, 9, 78, 0.045) 1px, transparent 1px);
+    background-size: 48px 28px;
+  }
+}
+
 .ht-service-card {
   transform-origin: center;
   transition: box-shadow 0.5s, transform 0.5s;
@@ -3738,7 +3769,7 @@ html.snapnav-stage [data-nav-surface] {
 .ht-emblem {
   isolation: isolate;
   aspect-ratio: 1;
-  width: min(17vw, 320px);
+  width: min(calc(17 * var(--ht-vw)), 320px);
   position: relative;
 }
 .ht-icon-glow {

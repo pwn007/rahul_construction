@@ -43,9 +43,9 @@ const TYPE_TO_DEVELOPMENT: Record<string, DevelopmentType> = {
 /* The design's field and label (its `field` / `lab` strings), with a red edge
    for a field that failed. */
 const field =
-  'w-full min-h-[2.4vw] border border-transparent bg-white px-[0.5vw] text-[1.05vw] outline-none transition duration-200 placeholder:font-light placeholder:text-black/80 hover:border-cyan-500/50 focus:border-cyan-500 focus:shadow-[0_0_0_3px_rgba(0,187,238,.25)] aria-[invalid=true]:border-[#dc2626] max-lg:min-h-10 max-lg:text-[0.875rem]';
-const small = '!text-[0.8vw] leading-snug tracking-wide max-lg:!text-[11px]';
-const lab = 'mb-[0.5vw] block text-[0.95vw] font-bold max-lg:text-xs';
+  'w-full min-h-[calc(2.4*var(--ht-vw))] border border-transparent bg-white px-[calc(0.5*var(--ht-vw))] text-[calc(1.05*var(--ht-vw))] outline-none transition duration-200 placeholder:font-light placeholder:text-black/80 hover:border-cyan-500/50 focus:border-cyan-500 focus:shadow-[0_0_0_3px_rgba(0,187,238,.25)] aria-[invalid=true]:border-[#dc2626] max-lg:min-h-10 max-lg:text-[0.875rem]';
+const small = '!text-[calc(0.8*var(--ht-vw))] leading-snug tracking-wide max-lg:!text-[11px]';
+const lab = 'mb-[calc(0.5*var(--ht-vw))] block text-[calc(0.95*var(--ht-vw))] font-bold max-lg:text-xs';
 
 /**
  * The design's "Why Neetu Archstone" band and its form — a real lead since
@@ -109,7 +109,7 @@ export function Consultation() {
   };
 
   const error = (msg?: string) =>
-    msg && <span className="absolute left-0 top-full mt-[0.2vw] text-[max(0.75vw,11px)] text-[#dc2626]">{msg}</span>;
+    msg && <span className="absolute left-0 top-full mt-[calc(0.2*var(--ht-vw))] text-[max(calc(0.75*var(--ht-vw)),11px)] text-[#dc2626]">{msg}</span>;
 
   /* Type and scope are dropdowns (user, 22 Nov 2026) dressed as the design's
      two-row text boxes. The box is an inline-block that clips, so — like the
@@ -135,7 +135,7 @@ export function Consultation() {
           id={`hc-${name}`}
           {...register(name)}
           className={cn(
-            'absolute inset-0 h-full w-full cursor-pointer appearance-none bg-transparent px-[0.5vw] outline-none',
+            'absolute inset-0 h-full w-full cursor-pointer appearance-none bg-transparent px-[calc(0.5*var(--ht-vw))] outline-none',
             small,
             value ? 'text-black' : 'text-transparent',
           )}
@@ -152,23 +152,23 @@ export function Consultation() {
   );
 
   return (
-    <section data-section="consultation" id="consultation" className="scroll-mt-[6.5vw] pb-[4vw] pt-[5vw] max-lg:scroll-mt-16">
+    <section data-section="consultation" id="consultation" className="ht-frame scroll-mt-[calc(6.5*var(--ht-vw))] pb-[calc(4*var(--ht-vw))] pt-[calc(5*var(--ht-vw))] max-lg:scroll-mt-16">
       <Reveal className="text-center">
         <div className="flex justify-center">
           <Eyebrow>{C.eyebrow}</Eyebrow>
         </div>
-        <h2 className="mt-[1.4vw] text-[3.1vw] font-normal leading-[1.25] text-navy-800 max-lg:text-[1.5rem]">
+        <h2 className="mt-[calc(1.4*var(--ht-vw))] text-[calc(3.1*var(--ht-vw))] font-normal leading-[1.25] text-navy-800 max-lg:text-[1.5rem]">
           {C.title[0]}
           <br />
           <span className="text-cyan-500">{C.title[1]}</span>
         </h2>
-        <p className="text-[1.4vw] max-lg:text-sm">{C.sub}</p>
+        <p className="text-[calc(1.4*var(--ht-vw))] max-lg:text-sm">{C.sub}</p>
       </Reveal>
       <Reveal delay={120}>
         <form
           onSubmit={handleSubmit(onSubmit)}
           noValidate
-          className="relative mx-auto mt-[1.4vw] grid w-[67%] gap-x-[3.2%] gap-y-[2vw] bg-[#f2f2f2] px-[3.1%] pb-[4vw] pt-[2.6vw] max-lg:w-[90%] max-lg:py-6 max-sm:gap-y-4 sm:grid-cols-2"
+          className="relative mx-auto mt-[calc(1.4*var(--ht-vw))] grid w-[67%] gap-x-[3.2%] gap-y-[calc(2*var(--ht-vw))] bg-[#f2f2f2] px-[3.1%] pb-[calc(4*var(--ht-vw))] pt-[calc(2.6*var(--ht-vw))] max-lg:mx-5 max-lg:w-auto max-lg:py-6 max-sm:gap-y-4 sm:grid-cols-2"
         >
           <div className="relative">
             <label htmlFor="hc-name" className={lab}>
@@ -217,13 +217,13 @@ export function Consultation() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="h-[3.2vw] bg-cyan-500 text-[1.3vw] tracking-wide text-white transition duration-300 hover:bg-navy-800 hover:shadow-[0_10px_22px_-8px_rgba(3,9,78,.6)] active:scale-[.99] disabled:cursor-progress disabled:opacity-70 max-lg:h-11 max-lg:text-sm sm:col-span-2"
+            className="h-[calc(3.2*var(--ht-vw))] bg-cyan-500 text-[calc(1.3*var(--ht-vw))] tracking-wide text-white transition duration-300 hover:bg-navy-800 hover:shadow-[0_10px_22px_-8px_rgba(3,9,78,.6)] active:scale-[.99] disabled:cursor-progress disabled:opacity-70 max-lg:h-11 max-lg:text-sm sm:col-span-2"
           >
             {isSubmitting ? 'SENDING…' : C.submit}
           </button>
           {/* Ours, not the design's: sits in the form's bottom padding on a
               laptop, so the box keeps the design's size. */}
-          <p className="absolute inset-x-[3.1%] bottom-[0.9vw] text-center text-[max(0.75vw,10px)] font-light leading-snug text-black/70 max-lg:static max-lg:text-[11px] sm:col-span-2">
+          <p className="absolute inset-x-[3.1%] bottom-[calc(0.9*var(--ht-vw))] text-center text-[max(calc(0.75*var(--ht-vw)),10px)] font-light leading-snug text-black/70 max-lg:static max-lg:text-[11px] sm:col-span-2">
             {C.notice}{' '}
             <Link href={ROUTES.privacy} className="underline underline-offset-2 hover:text-cyan-500">
               Privacy Policy
