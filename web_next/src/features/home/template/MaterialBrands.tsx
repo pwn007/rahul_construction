@@ -1,13 +1,14 @@
 'use client';
 
-import { cn } from '@/lib/cn';
+import type { CSSProperties } from 'react';
 import { BRANDS } from './content';
 import { Reveal } from './reveal';
 
-/* One lap of the belt: the four logos twice, so a lap is always wider than the
-   content box (2,232px against 1,150 at the 1224 design; 1,296 against 350 on a
-   390 phone) and the seam never shows. */
-const LAP = [...BRANDS.logos, ...BRANDS.logos];
+/* One lap of the belt is every logo once (21 since 6 Dec 2026), always wider
+   than the content box, so the seam never shows. The belt keeps the pace it had
+   with the design's four: 5 s per card. */
+const LAP = BRANDS.logos;
+const SECONDS_PER_CARD = 5;
 
 /**
  * The material brands (3 Dec 2026, client): each logo on its own white card with
@@ -15,7 +16,7 @@ const LAP = [...BRANDS.logos, ...BRANDS.logos];
  * the page's content box, faded at both ends. Two identical laps move by half
  * the belt's width (the shared `marquee` keyframes), so it loops seamlessly; the
  * gap is each card's right margin, not `gap`, so half is exact. Hover pauses it;
- * reduced motion stops it. Only the first four logos are read out.
+ * reduced motion stops it. Only the first lap is read out.
  */
 export function MaterialBrands() {
   return (
@@ -26,10 +27,14 @@ export function MaterialBrands() {
         </Reveal>
         <Reveal delay={150} className="mx-[3%] mt-[calc(1.8*var(--ht-vw))] max-lg:mx-5 max-lg:mt-5">
           <div className="group overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
-            <ul aria-label="Material brands" className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none">
+            <ul
+              aria-label="Material brands"
+              className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none"
+              style={{ animationDuration: `${LAP.length * SECONDS_PER_CARD}s` }}
+            >
               {[0, 1].map((copy) =>
                 LAP.map((logo, i) => {
-                  const repeat = copy > 0 || i >= BRANDS.logos.length;
+                  const repeat = copy > 0;
                   return (
                     <li
                       key={`${copy}-${i}`}
@@ -43,7 +48,8 @@ export function MaterialBrands() {
                         height={logo.h}
                         loading="lazy"
                         draggable={false}
-                        className={cn(logo.height, 'w-auto max-w-[80%] object-contain')}
+                        style={{ '--lh': logo.size } as CSSProperties}
+                        className="h-[calc(var(--lh)*var(--ht-vw))] w-auto max-w-[80%] object-contain max-md:h-[calc(var(--lh)*7.14px)]"
                       />
                     </li>
                   );

@@ -22,10 +22,8 @@ export const HERO = {
   title: ['We Design The Look.', 'We Build The Strength.'],
   accent: 'We Engineer The Heartbeat.',
   sub: 'From blueprint to final handover-complete home building with zero daily stress.',
-  /* Phones only (client, 2 Dec 2026): the hero reads like the 06 Isometric concept. */
-  tagline: 'One System. One Team. One Responsibility.',
-  subPhone: 'From blueprint to final handover — complete home building with zero daily stress.',
-  /* Title case here; desktop shows them in capitals, as the Figma design does. */
+  /* Title case here; the buttons show them in capitals at every width (Figma design;
+     phones too since 6 Dec 2026). */
   primary: { label: 'Book Free Consultation', href: '#consultation' },
   secondary: { label: 'View MEPF', href: ROUTES.service('mepf-consultancy') },
   image: { src: '/images/home/hero-bedroom.webp', width: 1890, height: 1786, alt: 'Luxury bedroom interior' },
@@ -33,11 +31,36 @@ export const HERO = {
 
 export const BRANDS = {
   title: 'WE BUILD WITH MATERIAL YOU ALREADY TRUST',
+  /*
+   * The design's four first, then (6 Dec 2026, user) the brands the estimator
+   * prices, with their real logos (public/images/brands). The old home ran
+   * eight Admin "Client logos", but those were placeholder name-marks, not logos.
+   * `size` is the logo height in ht-vw (×7.14px on phones): roughly
+   * sqrt(34.7 / aspect), the rule the design's own four fit, so every logo
+   * carries about the same visual weight.
+   */
   logos: [
-    { name: 'JSW', src: '/images/home/jsw.png', w: 226, h: 123, height: 'h-[calc(4.2*var(--ht-vw))] max-md:h-[30px]' },
-    { name: 'Kajaria', src: '/images/home/kajaria.png', w: 294, h: 152, height: 'h-[calc(5*var(--ht-vw))] max-md:h-[36px]' },
-    { name: 'Ambuja Cement', src: '/images/home/ambuja.png', w: 130, h: 160, height: 'h-[calc(6.6*var(--ht-vw))] max-md:h-[48px]' },
-    { name: 'Tata Steel', src: '/images/home/tata.png', w: 449, h: 81, height: 'h-[calc(2.2*var(--ht-vw))] max-md:h-[16px]' },
+    { name: 'JSW', src: '/images/home/jsw.png', w: 226, h: 123, size: 4.2 },
+    { name: 'Kajaria', src: '/images/home/kajaria.png', w: 294, h: 152, size: 5 },
+    { name: 'Ambuja Cement', src: '/images/home/ambuja.png', w: 130, h: 160, size: 6.6 },
+    { name: 'Tata Steel', src: '/images/home/tata.png', w: 449, h: 81, size: 2.2 },
+    { name: 'UltraTech Cement', src: '/images/brands/ultratech.png', w: 1200, h: 662, size: 4.4 },
+    { name: 'Havells', src: '/images/brands/havells.png', w: 250, h: 165, size: 4.8 },
+    { name: 'Astral', src: '/images/brands/astral.png', w: 336, h: 132, size: 3.7 },
+    { name: 'ACC Cement', src: '/images/brands/acc.png', w: 330, h: 114, size: 3.5 },
+    { name: 'Schneider Electric', src: '/images/brands/schneider.png', w: 500, h: 152, size: 3.2 },
+    { name: 'Jindal Panther', src: '/images/home/jindal.png', w: 258, h: 101, size: 3.7 }, // trimmed copy: the estimator's file is 60% blank
+    { name: 'Supreme', src: '/images/brands/supreme.png', w: 216, h: 67, size: 3.3 },
+    { name: 'JK Super Cement', src: '/images/brands/jk-super.png', w: 172, h: 30, size: 2.5 },
+    { name: 'Anchor', src: '/images/brands/anchor.png', w: 330, h: 97, size: 3.2 },
+    { name: 'Kamadhenu', src: '/images/brands/kamadhenu.png', w: 229, h: 87, size: 3.6 },
+    { name: 'Ashirvad', src: '/images/brands/ashirvad.png', w: 217, h: 96, size: 3.9 },
+    { name: 'Shree Cement', src: '/images/brands/shree.png', w: 197, h: 62, size: 3.3 },
+    { name: 'GM Modular', src: '/images/brands/gm.svg', w: 173, h: 80, size: 4.0 },
+    { name: 'Rathi', src: '/images/brands/rathi.png', w: 236, h: 92, size: 3.7 },
+    { name: 'Prince', src: '/images/brands/prince.png', w: 200, h: 48, size: 2.9 },
+    { name: 'Wonder Cement', src: '/images/brands/wonder.png', w: 330, h: 232, size: 4.9 },
+    { name: 'Kisan', src: '/images/brands/kisan.png', w: 97, h: 72, size: 5.1 },
   ],
 };
 
@@ -48,8 +71,10 @@ export const STATS = [
   { value: 300, label: 'CLIENTS\nSATISFIED' },
 ];
 
+export const CLIENT_STORIES = { eyebrow: 'CLIENT STORIES' };
+
 export const WHAT_WE_DO = {
-  eyebrow: 'What We Do',
+  eyebrow: 'WHAT WE DO', // capitals like every other label (6 Dec 2026)
   title: ['Hand us One Part, ', 'or The Whole Build.'],
   lede: 'Combining on-site experience with modern technology to design, engineer, and construct spaces that function smoothly and are built to last.',
   cta: 'EXPLORE SERVICE',
@@ -123,14 +148,34 @@ const WORKFLOW_DETAIL = [
   },
 ] as const;
 
+/*
+ * The realistic renders for How we work, once they exist: per step, one image
+ * for the whole step or three (one per point), e.g.
+ *   ['/images/how-we-work/01-a.webp', '/images/how-we-work/01-b.webp', '/images/how-we-work/01-c.webp'],
+ * A step left out (or undefined) shows the drawn model instead. Briefs for the
+ * renders: design-concepts/06-dec-2026/how-we-work-renders.md.
+ */
+const WORKFLOW_IMAGES: (readonly string[] | undefined)[] = [
+  /* Generated by the user from the brief (6 Dec 2026), one per step, whites
+     levelled to pure white so they multiply onto the pane's grid. */
+  ['/images/how-we-work/01.webp'],
+  ['/images/how-we-work/02.webp'],
+  ['/images/how-we-work/03.webp'],
+  ['/images/how-we-work/04.webp'],
+  ['/images/how-we-work/05.webp'],
+  ['/images/how-we-work/06.webp'],
+];
+
 export const WORKFLOW = {
   eyebrow: 'HOW WE WORK',
   title: ['Six simple steps, ', 'from vision to keys.'],
-  steps: PROCESS_STEPS.map((step, i) => ({ ...step, ...WORKFLOW_DETAIL[i]! })),
+  steps: PROCESS_STEPS.map((step, i) => ({ ...step, ...WORKFLOW_DETAIL[i]!, images: WORKFLOW_IMAGES[i] })),
 };
 
-/* The holding band — words only, until the client designs it. */
-export const SELECTED_WORK_PLACEHOLDER = 'SELECTED WORK';
+/* Selected work = the Jaipur project map (sections/ProjectMap) since 6 Dec 2026,
+   in the band that held "SELECTED WORK". Admin's "projects" row can still set
+   the heading and the lede. */
+export const SELECTED_WORK = { eyebrow: 'SELECTED WORK', title: ['Built across', 'Jaipur'] };
 
 export const CONSULTATION = {
   eyebrow: 'WHY NEETU ARCHSTONE',
@@ -138,7 +183,7 @@ export const CONSULTATION = {
   sub: 'Start here — let’s design and build together.',
   labels: {
     name: 'Name*',
-    email: 'Email *',
+    email: 'Email*',
     phone: 'Phone number*',
     size: 'Project Size (in sq. ft.)',
     type: 'Type of Project',
@@ -146,12 +191,13 @@ export const CONSULTATION = {
   },
   placeholders: { name: 'enter your name.', email: 'you@company.com', size: 'e.g. 3000 sq. ft.' },
   submit: 'BOOK FREE CONSULTATION',
-  /* The design shows these as free-text boxes whose hint lists the choices;
-     here they are dropdowns that look the same until opened (user, 22 Nov). */
+  /* Pick-one chips since 6 Dec 2026 (user's design); were dropdowns dressed as
+     the Figma's free-text boxes. The words are what the lead records. */
   types: ['Residential Home / Villa', 'Residential Renovation / Remodel', 'Commercial Building'],
-  typesHint: 'Residential Home / Villa · Residential Renovation / Remodel · Commercial Building',
   scopes: ['Project management & tracking', 'Design', 'Complete Turnkey'],
-  scopesHint: 'Project management & tracking / Design / Complete Turnkey',
+  /* The photo beside the form, and the line over it (user's design, 6 Dec 2026). */
+  image: { src: '/images/interior-03.webp', width: 1400, height: 933, alt: 'Sunlit room with tall windows and a leather chair' },
+  quote: '“From the first sketch to the last switchboard — one team answers for it.”',
   /*
    * Not in the design: it has no consent box, and the user chose to keep it
    * that way (19 Nov 2026), so submitting is the affirmative act and this line
@@ -164,12 +210,8 @@ export const CONSULTATION = {
 export const TESTIMONIAL = {
   eyebrow: 'WHAT OUR CLIENTS SAY',
   title: ['Trusted by', 'Homeowners', 'and Businesses alike.'],
-  lede: 'Four projects, four Families and the part they choose to say out loud.',
-  quote:
-    'Working with Neetu Archstone was a seamless experience. Their modern design approach and attention to detail transformed our vision into reality. Highly recommended for anyone looking for innovative construction solutions.',
-  name: 'Dr. A. A. Pathan',
-  place: 'Malviya Nagar',
-  project: { label: 'Garden House', href: ROUTES.project('malviya-nagar-garden-house') },
+  /* The reviews themselves come from Admin → Testimonials since 6 Dec 2026; the
+     design's one static quote (Dr. A. A. Pathan) and its lede went with it. */
 };
 
 export const FOOTER = {

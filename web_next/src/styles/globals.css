@@ -1400,19 +1400,21 @@
     .map-journey:hover .mj-tr.mj-in { transform: translate(-1.6px, 1.6px); }
     .map-journey:hover .mj-bl.mj-in { transform: translate(1.6px, -1.6px); }
   }
+  /* The OSM credit the map's licence (ODbL) asks for. Kept, but quiet since
+     6 Dec 2026 (user): no pill, small navy text on the map's light corner,
+     full strength on hover or focus. */
   .map-credit {
     position: absolute;
-    right: 1rem;
-    bottom: 1rem;
+    right: 0.75rem;
+    bottom: 0.5rem;
     z-index: 10;
-    padding: 0.3125rem 0.75rem;
-    border-radius: 999px;
-    background: rgb(var(--scrim) / 0.7);
-    color: rgb(255 255 255 / 0.92);
-    font: 500 0.75rem / 1.4 var(--font-sans);
+    color: rgb(3 9 78 / 0.5);
+    font: 400 0.625rem / 1.4 var(--font-sans);
+    letter-spacing: 0.02em;
     text-decoration: none;
-    transition: opacity 0.5s;
+    transition: opacity 0.5s, color 0.2s;
   }
+  .map-credit:hover { color: rgb(3 9 78 / 0.9); }
   .map-credit:focus-visible { outline: 2px solid rgb(var(--c-brand)); outline-offset: 2px; }
 
   /* A phone: the copy at the top under the plate, the dots below it (the benchmark's mobile layout), a little more shade. */
@@ -1434,7 +1436,7 @@
     }
     .map-nav { left: 0.5rem; bottom: 1.5rem; }
     .map-journey { color: #fff; }
-    .map-credit { right: 0.75rem; bottom: 0.75rem; }
+    .map-credit { right: 0.625rem; bottom: 0.375rem; }
   }
 
   /* No breath, no ping (the benchmark too); flights become cuts and cross-fades (controller). */
@@ -3803,23 +3805,15 @@ html.snapnav-stage [data-nav-surface] {
   .ht-service-card:hover .ht-icon, .ht-service-card:focus-within .ht-icon { transform: none; }
 }
 
-/* How we work (template/Workflow.tsx, 6 Dec 2026): the model's ground, its
-   layers coming in step by step, and the line that times each step. Light
-   since 6 Dec (user): the phone hero's mist and iso grid, not the design's navy. */
+/* How we work (template/Workflow.tsx, 6 Dec 2026): the band's mist ground, the
+   picture's pane on a wide iso grid (the reference's look, in our navy), and
+   the model's layers coming in step by step. */
 .wf-ground { background-color: #f5f8fc; }
-.wf-stage {
-  background: radial-gradient(120% 90% at 55% 40%, #ffffff 0%, #f3f7fc 60%, #e9f0f9 100%);
-}
-.wf-stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: linear-gradient(30deg, rgba(3, 9, 78, 0.05) 1px, transparent 1px),
-    linear-gradient(150deg, rgba(3, 9, 78, 0.05) 1px, transparent 1px);
-  background-size: 48px 28px;
-  -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
-  mask-image: radial-gradient(closest-side, #000 40%, transparent);
+.wf-pane {
+  background-color: #fff;
+  background-image: linear-gradient(30deg, transparent calc(50% - 0.5px), rgba(3, 9, 78, 0.07) calc(50% - 0.5px), rgba(3, 9, 78, 0.07) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(150deg, transparent calc(50% - 0.5px), rgba(3, 9, 78, 0.07) calc(50% - 0.5px), rgba(3, 9, 78, 0.07) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+  background-size: 140px 81px;
 }
 .wf-l {
   opacity: 0;
@@ -3859,17 +3853,13 @@ html.snapnav-stage [data-nav-surface] {
 @keyframes wf-blink { 50% { opacity: 0.2; } }
 .wf-blink { animation: wf-blink 1s steps(1) infinite; }
 .wf-panel { transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-@keyframes wf-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.wf-bar {
-  background: #0be;
-  transform-origin: left;
-  animation-name: wf-fill;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}
-@keyframes wf-swap { from { opacity: 0; transform: translateY(8px); } }
-.wf-swap { animation: wf-swap 0.45s ease both; }
 @media (prefers-reduced-motion: reduce) {
   .wf-l, .wf-rise, .wf-panel, .wf-hot-line { transition: none; }
-  .wf-bob, .wf-wave, .wf-blink, .wf-swap { animation: none; }
+  .wf-bob, .wf-wave, .wf-blink { animation: none; }
+}
+
+/* What our clients say (template/Testimonial.tsx, 6 Dec 2026): the card's light
+   ground, the same family as the How we work model panel. */
+.ht-tm-card {
+  background: radial-gradient(120% 100% at 50% 0%, #ffffff 0%, #f5f8fc 70%, #eef3fa 100%);
 }

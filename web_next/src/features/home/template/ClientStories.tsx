@@ -5,7 +5,8 @@ import { resolveVideo } from '@/components/common/VideoLightbox';
 import { useClientVideos } from '@/hooks/useClientVideos';
 import { cn } from '@/lib/cn';
 import { ClientStoryPlayer } from '../sections/ClientStoryPlayer';
-import { Reveal } from './reveal';
+import { CLIENT_STORIES } from './content';
+import { Eyebrow, Reveal } from './reveal';
 
 /* Where a card sits for its distance from the centre one: the 06 Isometric
    concept's tilted carousel (client, 3 Dec 2026). The centre card is larger
@@ -84,15 +85,14 @@ export function ClientStories() {
 
   return (
     <section data-section="client-stories" id="client-stories" aria-label="Client stories" className="relative overflow-hidden py-[120px] max-lg:py-[76px]">
-      {/* Only the tag (3 Dec 2026, client): the concept's heading "Stories from
-          finished homes." and its lede were taken out. */}
+      {/* Only the label (3 Dec 2026, client): the concept's heading "Stories from
+          finished homes." and its lede were taken out. Since 6 Dec 2026 it is the
+          page's own label (cyan rule + capitals), not the concept's skewed cube:
+          one label style on the whole home page (user). */}
       <div className="ht-frame">
         <div className="mx-[3%] max-lg:mx-5">
           <Reveal>
-            <p className="flex items-center gap-2.5 text-[0.8125rem] font-medium tracking-[0.04em] text-navy-800">
-              <i aria-hidden className="inline-block h-[18px] w-[18px] shrink-0 -skew-y-[30deg] bg-cyan-500" />
-              Client stories
-            </p>
+            <Eyebrow>{CLIENT_STORIES.eyebrow}</Eyebrow>
           </Reveal>
         </div>
       </div>

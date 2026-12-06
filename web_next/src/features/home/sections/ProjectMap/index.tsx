@@ -1,15 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import {
-  ChapterEyebrow,
-  ChapterLede,
-  ChapterLink,
-  ChapterLinks,
-  ChapterPlate,
-  ChapterTitle,
-  chapterLines,
-} from '@/components/chapter/Chapter';
+import { ChapterLink, ChapterLinks, chapterLines } from '@/components/chapter/Chapter';
 import { ROUTES } from '@/constants/routes';
 import { MAP_ART, OSM_SOURCE } from '@/data/jaipur-map';
 import { CATEGORY_LABEL } from '@/data/projects';
@@ -18,6 +10,8 @@ import { useMediaQuery, usePrefersReducedMotion } from '@/hooks';
 import { useHomeSections } from '@/hooks/useHomeSections';
 import { projectCity } from '@/lib/geo';
 import { createProjectMap, type MapDot, type ProjectMapController } from './controller';
+import { SELECTED_WORK } from '../../template/content';
+import { Eyebrow } from '../../template/reveal';
 
 /**
  * Built across Jaipur — the home page's projects, as a map you dive into.
@@ -127,7 +121,8 @@ export function ProjectMapChapter() {
 
   if (!items.length) return null;
 
-  const heading = chapterLines(section?.heading, ['Built across', { text: 'Jaipur', em: true }]);
+  /* Admin's heading wins; its words split like every chapter heading's, the second part cyan. */
+  const heading = chapterLines(section?.heading, [SELECTED_WORK.title[0], { text: SELECTED_WORK.title[1], em: true }]);
   const lede = section?.subheading?.trim();
   const whispered = whisper ? items.find((i) => i.p.slug === whisper)?.p.title : null;
 
@@ -206,17 +201,26 @@ export function ProjectMapChapter() {
         </div>
       </div>
 
-      <ChapterPlate label="Projects" />
-
+      {/* Since 6 Dec 2026 the copy is the home page's: its one label style, its
+          heading (bold, the second part cyan) and its content edge (the 1224
+          frame, 3% / 20px in), in place of the chapter page's plate, eyebrow,
+          display title and gutters. The map and its motion are untouched. */}
       <div className="chapter__copy map-note" data-map-note>
-        <div className="chapter-gutters">
-          <div className="chapter__inner">
+        <div className="ht-frame">
+          <div className="chapter__inner mx-[3%] max-lg:mx-5">
             <p className="map-dotname" data-on={whispered ? '' : undefined} aria-hidden>
               {whispered}
             </p>
-            <ChapterEyebrow>Selected work</ChapterEyebrow>
-            <ChapterTitle id="projects-h" lines={heading} />
-            {lede && <ChapterLede>{lede}</ChapterLede>}
+            <Eyebrow className="text-white">{SELECTED_WORK.eyebrow}</Eyebrow>
+            <h2 id="projects-h" className="mt-[calc(0.9*var(--ht-vw))] text-[calc(3.1*var(--ht-vw))] font-bold leading-tight text-white max-lg:mt-3 max-lg:text-[1.625rem]">
+              {heading.map((line, i) => (
+                <span key={i} className={typeof line === 'string' ? undefined : 'text-cyan-500'}>
+                  {i > 0 && ' '}
+                  {typeof line === 'string' ? line : line.text}
+                </span>
+              ))}
+            </h2>
+            {lede && <p className="chapter-lede mt-[calc(1*var(--ht-vw))] text-[calc(1.4*var(--ht-vw))] leading-relaxed text-white/80">{lede}</p>}
             <ChapterLinks>
               <ChapterLink href={ROUTES.projects}>All projects</ChapterLink>
             </ChapterLinks>
@@ -229,8 +233,8 @@ export function ProjectMapChapter() {
           const on = active === p.slug;
           return (
             <div key={p.slug} className="map-panel" data-map-panel data-slug={p.slug} inert={!on} aria-hidden={!on}>
-              <div className="chapter-gutters">
-                <div className="map-panel__in">
+              <div className="ht-frame">
+                <div className="map-panel__in mx-[3%] max-lg:mx-5">
                   <p className="map-panel__eyebrow">
                     {CATEGORY_LABEL[p.category]} · {p.locality}
                   </p>

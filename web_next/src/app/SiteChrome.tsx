@@ -2,7 +2,7 @@
 
 import { useEffect, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { Navbar, Footer, Preloader, /* StickyContactBar, */ CommandPalette, useCommandPalette } from '@/components/common';
+import { Footer, Preloader, /* StickyContactBar, */ CommandPalette, useCommandPalette } from '@/components/common';
 // import { LeadOfferModal } from '@/features/lead/LeadOfferModal';
 import { ScrollProgress } from '@/components/motion';
 import { useLenisScroll, getLenis } from '@/hooks/useLenis';
@@ -61,7 +61,9 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       <ScrollToTop />
       {/* Not on the home page: a cyan line across the template's white bar. */}
       {!home && <ScrollProgress />}
-      {home ? <HomeHeader /> : <Navbar />}
+      {/* One header everywhere (user, 6 Dec 2026): the template's. It floats over
+          the inner pages, as the old Navbar did, and is in the flow on `/`. */}
+      <HomeHeader overlay={!home} />
       <CommandPalette open={open} onClose={() => setOpen(false)} />
 
       {/* The section engine's stage (lib/section-nav, "The stage"). On a touch

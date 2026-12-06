@@ -67,11 +67,12 @@ function ThemeProvider({ children }: { children: ReactNode }) {
 
   const resolved: 'light' | 'dark' = mode === 'system' ? (systemDark ? 'dark' : 'light') : mode;
 
-  /* The home page is the client's template (Nov 2026), drawn light only: it
-     never takes `.dark`, whatever is saved, and the saved theme comes back on
-     the next page. A layout effect, so a route change never paints a frame in
-     the wrong theme. The boot script below makes the same exception. */
-  const lightOnly = usePathname() === '/';
+  /* The public site is light only since 6 Dec 2026 (user): every page wears the
+     home page's header, which has no theme switch, so a saved "dark" could not
+     be undone. Only the admin keeps the switch and the saved theme. A layout
+     effect, so a route change never paints a frame in the wrong theme. The boot
+     script below makes the same exception. */
+  const lightOnly = !usePathname().startsWith('/admin');
   const applied = lightOnly ? 'light' : resolved;
 
   useLayoutEffect(() => {
@@ -104,12 +105,12 @@ function ThemeProvider({ children }: { children: ReactNode }) {
 /**
  * Applies the saved theme before the first paint. Inlined into <head> by
  * app/layout.tsx, deliberately blocking — it is a few hundred bytes, and
- * deferring it is exactly the flash it exists to prevent. The home page is
- * light-only (`h`), as ThemeProvider explains.
+ * deferring it is exactly the flash it exists to prevent. The public site is
+ * light-only (`h`: anything outside /admin), as ThemeProvider explains.
  */
 export const THEME_BOOT_SCRIPT = `(function(){try{
 var m=JSON.parse(localStorage.getItem('${STORAGE_KEYS.theme}')||'"light"');
-var p=location.pathname,h=p==='/'||p==='/index.html';
+var p=location.pathname,h=p.indexOf('/admin')!==0;
 var d=!h&&(m==='dark'||(m==='system'&&matchMedia('(prefers-color-scheme: dark)').matches));
 if(d)document.documentElement.classList.add('dark');
 document.documentElement.style.colorScheme=d?'dark':'light';

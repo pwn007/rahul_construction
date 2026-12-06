@@ -30,15 +30,16 @@ function Underline({ on }: { on: boolean }) {
 /**
  * The home page's header, from the client's Figma Make design (Nov 2026):
  * the mark and "DESIGN.BUILD.DELIVER", five words, the calculator, a rule,
- * and a soft shadow once the page has moved. Every other page keeps `Navbar`;
- * SiteChrome picks by pathname, so the static HTML is already right.
+ * and a soft shadow once the page has moved. Since 6 Dec 2026 (user) every
+ * page wears it, not just `/` — `overlay` on the inner pages, which were laid
+ * out under the old floating `Navbar` and keep its height clear at the top.
  *
  * In the design the words only scroll the page. Here (user, 22 Nov 2026)
  * they keep the site's real links and mega menus — `Pricing` still only opens
  * its menu — and phones, where the design has no menu at all, get the site's
  * drawer behind a small button beside the calculator.
  */
-export function HomeHeader() {
+export function HomeHeader({ overlay = false }: { overlay?: boolean }) {
   const navRows = useNavItems();
   const nav = mergeNav(navRows);
   const cta = navRows.find((r) => r.highlight);
@@ -66,7 +67,10 @@ export function HomeHeader() {
       <header
         data-site-header=""
         className={cn(
-          'ht sticky top-0 z-40 mx-auto w-full max-w-[1920px] bg-white transition-shadow duration-300',
+          'ht top-0 z-40 mx-auto w-full max-w-[1920px] bg-white transition-shadow duration-300',
+          /* Inner pages were laid out under the old floating navbar (their tops
+             keep --nav-h clear), so there it floats too; on / it takes its place. */
+          overlay ? 'fixed inset-x-0' : 'sticky',
           scrolled && 'shadow-[0_4px_20px_rgba(3,9,78,.12)]',
         )}
         onMouseLeave={() => setOpenMenu(null)}

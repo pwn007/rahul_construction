@@ -18,13 +18,13 @@ export function WhatWeDo() {
       <div className="mx-[3%] max-lg:mx-5">
         <Reveal>
           <Eyebrow>{WHAT_WE_DO.eyebrow}</Eyebrow>
-          <h2 className="mt-[calc(0.4*var(--ht-vw))] text-[calc(3.1*var(--ht-vw))] font-bold text-navy-800 max-lg:text-2xl">
+          <h2 className="mt-[calc(0.9*var(--ht-vw))] text-[calc(3.1*var(--ht-vw))] font-bold leading-tight text-navy-800 max-lg:mt-3 max-lg:text-[1.625rem]">
             {WHAT_WE_DO.title[0]}
             <span className="text-cyan-500">{WHAT_WE_DO.title[1]}</span>
           </h2>
-          <p className="mt-[calc(0.8*var(--ht-vw))] max-w-[78%] text-justify text-[calc(1.4*var(--ht-vw))] leading-snug max-lg:max-w-none max-lg:text-[0.875rem]">{WHAT_WE_DO.lede}</p>
+          <p className="mt-[calc(1.4*var(--ht-vw))] max-w-[78%] text-justify text-[calc(1.4*var(--ht-vw))] leading-relaxed text-navy-800/75 max-lg:mt-4 max-lg:max-w-none max-lg:text-left max-lg:text-[0.9375rem] max-lg:leading-[1.65]">{WHAT_WE_DO.lede}</p>
         </Reveal>
-        <div className="mt-[calc(2*var(--ht-vw))] grid gap-3 md:grid-cols-2">
+        <div className="mt-[calc(3.2*var(--ht-vw))] grid gap-3 max-lg:mt-8 md:grid-cols-2">
           {WHAT_WE_DO.cards.map((card, i) => (
             <Reveal key={card.title} delay={(i % 2) * 120}>
               <div className="ht-service-card group relative isolate flex h-full min-h-[calc(44*var(--ht-vw))] flex-col items-center overflow-hidden rounded-none bg-[#f8fafc] px-[4%] pt-[calc(3.4*var(--ht-vw))] text-center max-md:min-h-0 max-md:pt-8">

@@ -6,7 +6,7 @@ import { ClientStories } from './template/ClientStories';
 import { MaterialBrands } from './template/MaterialBrands';
 import { Stats } from './template/Stats';
 import { WhatWeDo } from './template/WhatWeDo';
-import { SelectedWorkPlaceholder } from './template/Placeholder';
+import { ProjectMapChapter } from './sections/ProjectMap';
 import { Workflow } from './template/Workflow';
 import { Consultation } from './template/Consultation';
 import { Testimonial } from './template/Testimonial';
@@ -51,7 +51,9 @@ export function HomeView() {
       {on('services-index') && <WhatWeDo />}
       <Workflow />
       <Consultation />
-      <SelectedWorkPlaceholder />
+      {/* The "SELECTED WORK" holding band became the Jaipur project map again
+          (user, 6 Dec 2026): the map the chapter page had, Admin's "projects" row. */}
+      {on('projects') && <ProjectMapChapter />}
       {on('testimonials') && <Testimonial />}
     </div>
   );
