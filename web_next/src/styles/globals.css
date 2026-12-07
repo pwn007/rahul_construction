@@ -3501,7 +3501,10 @@
     display: flow-root;
     color-scheme: light;
     background: #fff;
-    color: #000;
+    /* Navy, not the design's black (client, 7 Dec 2026: "kuch text black, kuch
+       blue"). One text palette for the page: headings navy, accents cyan, body
+       navy at 75%, list points and small print navy at 60%. */
+    color: #03094e;
     font-family: 'Montserrat', system-ui, sans-serif;
     /* body's Inter character variants mean nothing to Montserrat. */
     font-feature-settings: normal;

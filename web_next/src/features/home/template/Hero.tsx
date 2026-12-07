@@ -48,7 +48,7 @@ export function Hero() {
             </h1>
           </Reveal>
           <Reveal delay={240}>
-            <p className="mt-[calc(1.8*var(--ht-vw))] max-w-[88%] text-justify text-[calc(1.45*var(--ht-vw))] leading-snug max-lg:mt-7 max-lg:max-w-none max-lg:text-left max-lg:text-[1rem] max-lg:leading-[1.6] max-lg:text-[#5C6585]">
+            <p className="mt-[calc(1.8*var(--ht-vw))] max-w-[88%] text-justify text-[calc(1.45*var(--ht-vw))] leading-snug text-navy-800/75 max-lg:mt-7 max-lg:max-w-none max-lg:text-left max-lg:text-[1rem] max-lg:leading-[1.6]">
               {HERO.sub}
             </p>
           </Reveal>

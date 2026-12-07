@@ -92,7 +92,7 @@ export function Testimonial() {
                           </svg>
                         ))}
                       </div>
-                      <figcaption className="mt-[calc(1.4*var(--ht-vw))] text-[calc(1.2*var(--ht-vw))] text-navy-800/70 max-lg:mt-3 max-lg:text-[0.875rem]">
+                      <figcaption className="mt-[calc(1.4*var(--ht-vw))] text-[calc(1.2*var(--ht-vw))] text-navy-800/75 max-lg:mt-3 max-lg:text-[0.875rem]">
                         <span className="font-semibold text-navy-800">{t.name}</span>
                         {t.locality && <> · {t.locality}</>}
                       </figcaption>

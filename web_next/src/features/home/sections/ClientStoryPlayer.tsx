@@ -39,7 +39,7 @@ export function ClientStoryPlayer({
   return (
     <StoryPopup
       open={!!video}
-      title="Client Stories"
+      logo={false}
       label={video ? `Client story — ${video.name}, ${video.locality}` : ''}
       closeLabel="Close Full-Screen Video"
       name={video?.name ?? ''}

@@ -12,7 +12,8 @@ import { WorkflowScene } from './WorkflowScene';
  * reidiusinfra.in at the user's request, in our words, colours and fonts.
  *
  * The band is tall and its panel stays pinned while the page scrolls past it
- * (plain `position: sticky` — the page's own scroll, nothing captured). Every
+ * (plain `position: sticky` — the page's own scroll, nothing captured). Its
+ * height is in dvh, so on an iPhone it follows Safari's bars (svh left a band). Every
  * step has three points and each point gets an equal slice of that scroll: its
  * bar fills as you go, the next point takes over, and after the third the next
  * step opens. A step's title jumps the page to it.
@@ -100,7 +101,9 @@ export function Workflow() {
   };
 
   const picture = (
-    <div className="relative grid h-full w-full place-items-center">
+    /* Every layer is pinned to the box (absolute, inset 0): iOS Safari sized a
+       grid-placed image by its own height and let it spill over the cards. */
+    <div className="absolute inset-0">
       {steps.map((s, i) => {
         const src = s.images?.[i === stage ? point : 0] ?? s.images?.[0];
         return src ? (
@@ -112,11 +115,15 @@ export function Workflow() {
             loading="lazy"
             /* `multiply`: the renders' white ground drops out and the pane's grid
                shows round the house, as on a cut-out. */
-            className={cn('col-start-1 row-start-1 h-full max-h-full w-full object-contain mix-blend-multiply transition-opacity duration-700', i === stage ? 'opacity-100' : 'opacity-0')}
+            className={cn('absolute inset-0 h-full w-full object-contain mix-blend-multiply transition-opacity duration-700', i === stage ? 'opacity-100' : 'opacity-0')}
           />
         ) : null;
       })}
-      {!step.images?.length && <WorkflowScene active={stage} label={`Step ${num(stage)}, ${step.title}: ${step.scene}`} />}
+      {!step.images?.length && (
+        <div className="absolute inset-0">
+          <WorkflowScene active={stage} label={`Step ${num(stage)}, ${step.title}: ${step.scene}`} />
+        </div>
+      )}
     </div>
   );
 
@@ -127,11 +134,11 @@ export function Workflow() {
       data-section="how-we-work"
       aria-labelledby="wf-h"
       className="wf-ground relative mt-[calc(5*var(--ht-vw))] overflow-x-clip text-navy-800 max-lg:mt-12"
-      style={{ height: `calc(100svh + ${total * SLICE}px)` } as CSSProperties}
+      style={{ height: `calc(100dvh + ${total * SLICE}px)` } as CSSProperties}
     >
       <div
         ref={panel}
-        className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col overflow-hidden lg:top-[calc(6.5*var(--ht-vw))] lg:grid lg:h-[calc(100svh-6.5*var(--ht-vw))] lg:grid-cols-2"
+        className="sticky top-16 flex h-[calc(100dvh-4rem)] flex-col overflow-hidden lg:top-[calc(6.5*var(--ht-vw))] lg:grid lg:h-[calc(100dvh-6.5*var(--ht-vw))] lg:grid-cols-2"
       >
         {/* ── Desktop: the steps, starting on the page's content edge
             (a grid column's % padding is of the column, half the band). */}
@@ -195,8 +202,8 @@ export function Workflow() {
         </div>
 
         {/* ── The picture, on its iso grid. */}
-        <div className="wf-pane relative min-h-0 flex-1 max-lg:mx-5 max-lg:mt-4 max-lg:rounded-2xl max-lg:border max-lg:border-navy-800/10 lg:border-l lg:border-navy-800/10">
-          <div className="absolute inset-[2%] lg:inset-[8%]">{picture}</div>
+        <div className="wf-pane relative min-h-0 flex-1 max-lg:mt-4 max-lg:border-y max-lg:border-navy-800/10 lg:border-l lg:border-navy-800/10">
+          <div className="absolute inset-x-2 inset-y-3 lg:inset-[8%]">{picture}</div>
         </div>
 
         {/* ── Phones: the steps as cards, sliding sideways with the scroll. */}

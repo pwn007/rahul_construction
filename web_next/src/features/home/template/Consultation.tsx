@@ -137,7 +137,7 @@ export function Consultation() {
             <br />
             <span className="text-cyan-500">{C.title[1]}</span>
           </h2>
-          <p className="mt-[calc(1*var(--ht-vw))] text-[calc(1.3*var(--ht-vw))] text-navy-800/70 max-lg:mt-3 max-lg:text-[0.9375rem]">{C.sub}</p>
+          <p className="mt-[calc(1*var(--ht-vw))] text-[calc(1.3*var(--ht-vw))] text-navy-800/75 max-lg:mt-3 max-lg:text-[0.9375rem]">{C.sub}</p>
         </Reveal>
         {/* The photo, with the promise over its foot. Fills the column's height
             from lg; on phones a 4:3 frame between the heading and the form,

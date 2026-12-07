@@ -34,6 +34,7 @@ import { splitName } from './StoryDeck';
 export function StoryPopup({
   open,
   title,
+  logo = true,
   label,
   closeLabel,
   name,
@@ -45,8 +46,11 @@ export function StoryPopup({
   children,
 }: {
   open: boolean;
-  /** The deck's title, over the frame. */
-  title: string;
+  /** The deck's title, over the frame; none when absent. */
+  title?: string;
+  /** The site's lockup at the top. The client stories player has neither it
+      nor a title (user, 7 Dec 2026): just the film and the close button. */
+  logo?: boolean;
   /** The dialog's accessible name. */
   label: string;
   closeLabel: string;
@@ -107,13 +111,13 @@ export function StoryPopup({
         >
           <div className="cs-player__bar">
             <span className="w-11" aria-hidden />
-            <LogoLockup tone="light" className="h-8" />
+            {logo && <LogoLockup tone="light" className="h-8" />}
             <button ref={closeRef} type="button" className="cs-player__close" onClick={onClose} aria-label={closeLabel}>
               <X className="h-5 w-5" />
             </button>
           </div>
 
-          <p className="cs-player__title">{title}</p>
+          {title && <p className="cs-player__title">{title}</p>}
 
           <div className="cs-player__stage">{children}</div>
 
