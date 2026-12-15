@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu } from 'lucide-react';
+import { Calculator, Menu } from 'lucide-react';
 import { mergeNav, MegaMenuContent, MobileDrawer } from '@/components/common/Navbar';
 import { useNavItems } from '@/hooks/useNavItems';
 import { useLockBodyScroll } from '@/hooks';
@@ -76,7 +76,19 @@ export function HomeHeader({ overlay = false }: { overlay?: boolean }) {
         onMouseLeave={() => setOpenMenu(null)}
       >
         <div className="ht-frame">
-          <div className="mx-[3%] flex h-[calc(6.5*var(--ht-vw))] items-center justify-between border-b border-black/90 max-lg:mx-5 max-lg:h-16">
+          {/* Phones (client, 15 Dec 2026): menu on the left, the mark centred,
+              the calculator on the right — a three-column grid whose side
+              columns are equal, so the mark sits on the true centre. */}
+          <div className="mx-[3%] flex h-[calc(6.5*var(--ht-vw))] items-center justify-between border-b border-black/90 max-lg:mx-5 max-lg:grid max-lg:h-16 max-lg:grid-cols-[1fr_auto_1fr]">
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open menu"
+              className="-ml-2.5 flex size-11 items-center justify-center justify-self-start text-navy-800 lg:hidden"
+            >
+              <Menu className="size-[22px]" strokeWidth={1.75} />
+            </button>
+
             <Link href={ROUTES.home} className="group flex items-center gap-[calc(1*var(--ht-vw))]" aria-label={`${SITE.name} — home`}>
               <HeaderLogo className="h-[calc(4.5*var(--ht-vw))] transition-transform duration-300 group-hover:scale-105 max-lg:h-10" />
               <span className="text-[calc(1.05*var(--ht-vw))] tracking-[0.2em] text-navy-800 max-lg:text-[10px]" aria-hidden>
@@ -103,24 +115,18 @@ export function HomeHeader({ overlay = false }: { overlay?: boolean }) {
               ))}
             </nav>
 
-            <div className="flex items-center gap-1">
-              <Link href={cta?.href ?? ROUTES.estimator} aria-label={cta?.label ?? 'Get Estimate'} title={cta?.label ?? 'Get Estimate'}>
-                <img
-                  src="/images/home/calc.png"
-                  width={43}
-                  height={53}
-                  alt=""
-                  className="h-[calc(3.4*var(--ht-vw))] w-auto transition-transform duration-300 hover:-rotate-6 hover:scale-110 max-lg:h-8"
-                />
-              </Link>
-              <button
-                type="button"
-                onClick={() => setMobileOpen(true)}
-                aria-label="Open menu"
-                className="-mr-2 flex size-10 items-center justify-center text-navy-800 lg:hidden"
+            <div className="flex items-center gap-1 justify-self-end">
+              {/* The site's own estimate icon again (client, 15 Dec 2026): the line
+                  calculator the old Navbar had since 11 Oct, in place of the
+                  Figma's drawn `calc.png`. A 44px target, the glyph on the gutter. */}
+              <Link
+                href={cta?.href ?? ROUTES.estimator}
+                aria-label={cta?.label ?? 'Get Estimate'}
+                title={cta?.label ?? 'Get Estimate'}
+                className="-mr-2.5 flex size-11 items-center justify-center text-navy-800 transition-colors duration-300 hover:text-cyan-600"
               >
-                <Menu className="size-[22px]" strokeWidth={1.75} />
-              </button>
+                <Calculator className="size-[calc(1.9*var(--ht-vw))] max-lg:size-[21px]" strokeWidth={1.75} aria-hidden />
+              </Link>
             </div>
           </div>
         </div>

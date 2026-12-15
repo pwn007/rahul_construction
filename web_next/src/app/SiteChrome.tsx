@@ -4,7 +4,6 @@ import { useEffect, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { Footer, Preloader, /* StickyContactBar, */ CommandPalette, useCommandPalette } from '@/components/common';
 // import { LeadOfferModal } from '@/features/lead/LeadOfferModal';
-import { ScrollProgress } from '@/components/motion';
 import { useLenisScroll, getLenis } from '@/hooks/useLenis';
 import { HeroToneProvider } from './hero-tone';
 import { HomeHeader } from '@/features/home/template/HomeHeader';
@@ -59,8 +58,8 @@ export function SiteChrome({ children }: { children: ReactNode }) {
     <HeroToneProvider>
       <Preloader />
       <ScrollToTop />
-      {/* Not on the home page: a cyan line across the template's white bar. */}
-      {!home && <ScrollProgress />}
+      {/* No scroll-progress line on any page since 15 Dec 2026 (user): the
+          header must look the same everywhere, and `/` never had it. */}
       {/* One header everywhere (user, 6 Dec 2026): the template's. It floats over
           the inner pages, as the old Navbar did, and is in the flow on `/`. */}
       <HomeHeader overlay={!home} />
