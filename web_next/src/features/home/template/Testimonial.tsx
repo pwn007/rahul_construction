@@ -47,7 +47,7 @@ export function Testimonial() {
 
   return (
     <div className="ht-frame">
-      <section data-section="testimonial" aria-labelledby="tm-h" className="mx-[3%] pb-[calc(8*var(--ht-vw))] max-lg:mx-5 max-lg:pb-14">
+      <section data-section="testimonial" aria-labelledby="tm-h" className="mx-[3%] pb-[calc(6*var(--ht-vw))] max-lg:mx-5 max-lg:pb-12">
         <Reveal>
           <div className="ht-tm-card relative rounded-[calc(1.6*var(--ht-vw))] border border-navy-800/10 px-[calc(8*var(--ht-vw))] pb-[calc(3.6*var(--ht-vw))] pt-[calc(4.4*var(--ht-vw))] max-lg:rounded-2xl max-lg:px-4 max-lg:pb-7 max-lg:pt-9">
             <div className="flex justify-center">
@@ -109,7 +109,7 @@ export function Testimonial() {
               <>
                 <Arrow dir={-1} disabled={cur === 0} onClick={() => go(cur - 1)} />
                 <Arrow dir={1} disabled={cur === n - 1} onClick={() => go(cur + 1)} />
-                <div className="mt-[calc(3*var(--ht-vw))] flex items-center justify-center gap-[calc(0.6*var(--ht-vw))] max-lg:mt-7 max-lg:gap-2">
+                <div className="mt-[calc(3*var(--ht-vw))] flex items-center justify-center gap-[calc(0.2*var(--ht-vw))] max-lg:mt-7 max-lg:gap-0.5">
                   <Arrow dir={-1} inline disabled={cur === 0} onClick={() => go(cur - 1)} />
                   {reviews.map((t, i) => (
                     <button
@@ -118,11 +118,17 @@ export function Testimonial() {
                       aria-label={`Review ${i + 1} of ${n}: ${t.name}`}
                       aria-current={i === cur || undefined}
                       onClick={() => go(i)}
-                      className={cn(
-                        'h-[calc(0.6*var(--ht-vw))] rounded-full transition-all duration-300 max-lg:h-2',
-                        i === cur ? 'w-[calc(2.4*var(--ht-vw))] bg-cyan-500 max-lg:w-6' : 'w-[calc(0.6*var(--ht-vw))] bg-navy-800/20 hover:bg-navy-800/40 max-lg:w-2',
-                      )}
-                    />
+                      className="group grid h-6 min-w-6 place-items-center px-1"
+                    >
+                      {/* The dot is small; the 24px button round it is the target. */}
+                      <span
+                        aria-hidden
+                        className={cn(
+                          'block h-[calc(0.6*var(--ht-vw))] rounded-full transition-all duration-300 max-lg:h-2',
+                          i === cur ? 'w-[calc(2.4*var(--ht-vw))] bg-cyan-500 max-lg:w-6' : 'w-[calc(0.6*var(--ht-vw))] bg-navy-800/20 group-hover:bg-navy-800/40 max-lg:w-2',
+                        )}
+                      />
+                    </button>
                   ))}
                   <Arrow dir={1} inline disabled={cur === n - 1} onClick={() => go(cur + 1)} />
                 </div>

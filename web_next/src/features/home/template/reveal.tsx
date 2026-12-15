@@ -69,7 +69,7 @@ export function Eyebrow({ children, light, className }: { children: ReactNode; l
   return (
     <p
       className={cn(
-        'flex items-center gap-1 font-[Poppins] text-[calc(1.05*var(--ht-vw))] tracking-[0.15em] text-navy-800 max-lg:text-xs',
+        'flex items-center gap-1 font-[Poppins] text-[max(12px,calc(1.05*var(--ht-vw)))] tracking-[0.15em] text-navy-800 max-lg:text-xs',
         light && 'font-light',
         className,
       )}

@@ -160,7 +160,7 @@ export function Workflow() {
                     aria-current={on ? 'step' : undefined}
                     className="group flex w-full items-baseline gap-[calc(1*var(--ht-vw))] py-[calc(0.9*var(--ht-vw))] text-left"
                   >
-                    <span className={cn('font-[Poppins] text-[calc(0.95*var(--ht-vw))] transition-colors duration-300', on ? 'text-cyan-600' : 'text-navy-800/35')}>{num(i)}</span>
+                    <span className={cn('font-[Poppins] text-[max(11px,calc(0.95*var(--ht-vw)))] transition-colors duration-300', on ? 'text-cyan-600' : 'text-navy-800/35')}>{num(i)}</span>
                     <span className={cn('text-[calc(1.55*var(--ht-vw))] font-semibold leading-tight transition-colors duration-300', on ? 'text-navy-800' : 'text-navy-800/45 group-hover:text-navy-800/75')}>
                       {s.title}
                     </span>

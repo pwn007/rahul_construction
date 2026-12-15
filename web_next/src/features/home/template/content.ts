@@ -251,7 +251,7 @@ export const FOOTER = {
     },
   ],
   /* The design sets two spaces here. */
-  follow: 'FOLLOW  US',
+  follow: 'FOLLOW US',
   legal: '© 2026 NEETU ARCHSTONE. ALL RIGHTS RESERVED.',
   sign: 'DESIGN. BUILD. DELIVER.',
 };

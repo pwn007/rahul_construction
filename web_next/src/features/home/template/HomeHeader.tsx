@@ -91,7 +91,7 @@ export function HomeHeader({ overlay = false }: { overlay?: boolean }) {
 
             <Link href={ROUTES.home} className="group flex items-center gap-[calc(1*var(--ht-vw))]" aria-label={`${SITE.name} — home`}>
               <HeaderLogo className="h-[calc(4.5*var(--ht-vw))] transition-transform duration-300 group-hover:scale-105 max-lg:h-10" />
-              <span className="text-[calc(1.05*var(--ht-vw))] tracking-[0.2em] text-navy-800 max-lg:text-[10px]" aria-hidden>
+              <span className="text-[max(10px,calc(1.05*var(--ht-vw)))] tracking-[0.2em] text-navy-800 max-lg:text-[10px]" aria-hidden>
                 {LOGO_LINE}
               </span>
             </Link>

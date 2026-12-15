@@ -11,10 +11,18 @@ import { Reveal } from './reveal';
    arrow; only their size and stacking are the phone's. Same for words: the phone
    shows exactly the desktop's text, no phone-only lines (user, 6 Dec 2026). */
 const button =
-  'grid h-[calc(4.2*var(--ht-vw))] w-[calc(17.5*var(--ht-vw))] place-items-center font-[Arial,sans-serif] text-[calc(1.15*var(--ht-vw))] uppercase transition duration-300 hover:-translate-y-1.5 active:translate-y-0 ' +
+  'grid h-[calc(4.2*var(--ht-vw))] w-[calc(17.5*var(--ht-vw))] place-items-center font-[Arial,sans-serif] text-[max(12px,calc(1.15*var(--ht-vw)))] uppercase transition duration-300 hover:-translate-y-1.5 active:translate-y-0 ' +
   'max-lg:h-[52px] max-lg:w-full max-lg:px-5 max-lg:text-sm max-lg:hover:translate-y-0';
 
-/** The design's first band: the Hindi line, the claim, two buttons, and the bedroom render on the right. */
+/**
+ * The design's first band: the Hindi line, the claim, two buttons, and the bedroom render on the right.
+ *
+ * From lg it fills the first screen under the header, content centred (client,
+ * 15 Dec 2026): before, it was a fixed 578px, so on any taller screen the next
+ * band's lone "CLIENT STORIES" label sat on the fold and read as a bug. A peek
+ * of real content invites a scroll (NN/g, "illusion of completeness"); a stray
+ * label does not.
+ */
 export function Hero() {
   const [hi1, hi2, hi3, hi4] = HERO.taglineHi;
 
@@ -22,9 +30,9 @@ export function Hero() {
     <div className="ht-frame">
       <section
         data-section="hero"
-        className="ht-hero mx-[3%] mt-[calc(1.4*var(--ht-vw))] grid items-start gap-[calc(2.4*var(--ht-vw))] max-lg:mx-0 max-lg:mt-0 max-lg:gap-10 max-lg:px-5 max-lg:pb-10 max-lg:pt-12 lg:grid-cols-[1fr_44.3%]"
+        className="ht-hero relative mx-[3%] grid items-start gap-[calc(2.4*var(--ht-vw))] max-lg:mx-0 max-lg:gap-10 max-lg:px-5 max-lg:pb-10 max-lg:pt-12 lg:min-h-[calc(100svh-6.5*var(--ht-vw))] lg:grid-cols-[1fr_44.3%] lg:items-center lg:py-[calc(3*var(--ht-vw))]"
       >
-        <div className="pt-[calc(2.6*var(--ht-vw))] max-lg:pt-0">
+        <div>
           <Reveal>
             <p
               lang="hi"
@@ -48,11 +56,11 @@ export function Hero() {
             </h1>
           </Reveal>
           <Reveal delay={240}>
-            <p className="mt-[calc(1.8*var(--ht-vw))] max-w-[88%] text-justify text-[calc(1.45*var(--ht-vw))] leading-snug text-navy-800/75 max-lg:mt-7 max-lg:max-w-none max-lg:text-left max-lg:text-[1rem] max-lg:leading-[1.6]">
+            <p className="mt-[calc(1.8*var(--ht-vw))] max-w-[88%] text-[calc(1.45*var(--ht-vw))] leading-snug text-navy-800/75 max-lg:mt-7 max-lg:max-w-none max-lg:text-[1rem] max-lg:leading-[1.6]">
               {HERO.sub}
             </p>
           </Reveal>
-          <Reveal delay={360} className="mt-[calc(2*var(--ht-vw))] flex flex-wrap gap-[calc(1.2*var(--ht-vw))] max-lg:mt-[34px] max-lg:flex-col max-lg:gap-4">
+          <Reveal delay={360} className="mt-[calc(2*var(--ht-vw))] flex flex-wrap gap-[calc(1.2*var(--ht-vw))] max-lg:mt-[34px] max-lg:gap-4 max-md:flex-col md:max-lg:flex-nowrap md:max-lg:[&>*]:flex-1">
             <a
               href={HERO.primary.href}
               className={`${button} bg-navy-800 text-white hover:shadow-[0_14px_26px_-10px_rgba(3,9,78,.7)] max-lg:hover:shadow-none`}
@@ -78,6 +86,18 @@ export function Hero() {
             style={{ aspectRatio: '1890 / 1786' }}
           />
         </Reveal>
+        {/* Desktop only: the hero now fills the screen, so nothing below peeks
+            in — a quiet cue that the page goes on (NN/g "false floor"). */}
+        <a
+          href="#client-stories"
+          aria-label="Scroll to client stories"
+          className="ht-scroll-cue absolute bottom-[calc(1.6*var(--ht-vw))] left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-[Poppins] text-[11px] tracking-[0.3em] text-navy-800/50 transition-colors hover:text-navy-800 lg:flex"
+        >
+          SCROLL
+          <span aria-hidden className="relative block h-10 w-px overflow-hidden bg-navy-800/15">
+            <span className="ht-scroll-cue__run absolute inset-x-0 top-0 h-1/2 bg-cyan-500" />
+          </span>
+        </a>
       </section>
     </div>
   );

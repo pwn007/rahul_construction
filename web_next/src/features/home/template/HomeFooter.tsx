@@ -12,11 +12,14 @@ const SOCIALS = [
 ] as const;
 
 const link =
-  'inline-block text-[calc(1.02*var(--ht-vw))] font-light leading-[2.2] tracking-[0.1em] transition duration-200 hover:translate-x-1 hover:text-cyan-500 max-lg:text-[0.75rem]';
-const heading = 'text-[calc(1.05*var(--ht-vw))] font-light tracking-[0.12em] max-lg:text-xs';
+  'inline-block text-[max(12px,calc(1.02*var(--ht-vw)))] font-light leading-[2.2] tracking-[0.1em] transition duration-200 hover:translate-x-1 hover:text-cyan-500 max-lg:text-[0.75rem]';
+const heading = 'text-[max(12px,calc(1.05*var(--ht-vw)))] font-light tracking-[0.12em] max-lg:text-xs';
 
 /**
  * The home page's footer, from the client's Figma Make design (Nov 2026).
+ * Tidied 15 Dec 2026 (client review): every column left-aligned (RESOURCES
+ * was centred), the address on the links' scale, and the design's 122px of
+ * empty navy under the last line cut to a normal bottom margin.
  * Every other page keeps `Footer`; SiteChrome picks by pathname.
  *
  * Its columns are the design's, written here, so the admin's Footer module
@@ -26,30 +29,30 @@ const heading = 'text-[calc(1.05*var(--ht-vw))] font-light tracking-[0.12em] max
  */
 export function HomeFooter() {
   return (
-    <footer data-section="footer" className="ht relative mx-auto w-full max-w-[1920px] overflow-hidden bg-navy-800 pb-[calc(10*var(--ht-vw))] pt-[calc(2.4*var(--ht-vw))] text-white max-lg:pb-10">
+    <footer data-section="footer" className="ht relative mx-auto w-full max-w-[1920px] overflow-hidden bg-navy-800 pb-[calc(2.4*var(--ht-vw))] pt-[calc(4*var(--ht-vw))] text-white max-lg:pb-6 max-lg:pt-10">
       <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle,#1d4ed8_1.5px,transparent_1.6px)] [background-size:14px_14px] [mask-image:radial-gradient(ellipse_at_50%_100%,#000,transparent_70%)]" />
       <div className="ht-frame relative">
-        <div className="relative mx-[3%] grid grid-cols-2 gap-y-8 border-b border-white/30 pb-[calc(2*var(--ht-vw))] max-lg:mx-5 lg:grid-cols-[19%_26%_15%_12%_1fr]">
+        <div className="relative mx-[3%] grid grid-cols-2 gap-x-[calc(3*var(--ht-vw))] gap-y-8 border-b border-white/30 pb-[calc(2*var(--ht-vw))] max-lg:mx-5 max-lg:gap-x-6 lg:grid-cols-[1.25fr_1.55fr_1fr_1fr_0.9fr]">
           {/* Full width under 768px: in the design's half column the email ran
               over the SERVICES links beside it. */}
           <div className="max-md:col-span-2">
             <Link href="/" aria-label={`${SITE.name} — home`}>
               <FooterLogoBox className="size-[calc(5.6*var(--ht-vw))] max-lg:size-14" />
             </Link>
-            <address className="mt-[calc(2.4*var(--ht-vw))] text-[calc(1.3*var(--ht-vw))] font-light not-italic leading-[1.6] max-lg:text-[0.875rem]">
+            <address className="mt-[calc(2*var(--ht-vw))] text-[max(12px,calc(1.1*var(--ht-vw)))] font-light not-italic leading-[2] tracking-[0.04em] max-lg:text-[0.875rem]">
               {F.address}
               <br />
-              <a href={`tel:${SITE.phoneRaw}`} className="transition hover:text-cyan-500">
+              <a href={`tel:${SITE.phoneRaw}`} className="inline-block py-1 transition hover:text-cyan-500 lg:py-0">
                 {F.phone}
               </a>
               <br />
-              <a href={`mailto:${SITE.email}`} className="transition hover:text-cyan-500">
+              <a href={`mailto:${SITE.email}`} className="inline-block py-1 transition hover:text-cyan-500 lg:py-0">
                 {F.email}
               </a>
             </address>
           </div>
           {F.columns.map((col) => (
-            <nav key={col.heading} aria-label={col.heading} className={col.heading === 'RESOURCES' ? 'lg:text-center' : ''}>
+            <nav key={col.heading} aria-label={col.heading}>
               <h4 className={heading}>{col.heading}</h4>
               <ul className="mt-[calc(0.8*var(--ht-vw))]">
                 {col.links.map((l) => (
@@ -85,7 +88,7 @@ export function HomeFooter() {
             </div>
           </div>
         </div>
-        <div className="relative mx-[3%] mt-[calc(1*var(--ht-vw))] flex justify-between text-[calc(0.95*var(--ht-vw))] font-light tracking-wide max-lg:mx-5 max-lg:text-[10px]">
+        <div className="relative mx-[3%] mt-[calc(1*var(--ht-vw))] flex justify-between text-[max(11px,calc(0.95*var(--ht-vw)))] font-light tracking-wide max-lg:mx-5 max-lg:mt-4 max-lg:text-[11px] max-md:flex-col max-md:gap-1.5">
           <span>{F.legal}</span>
           <span>{F.sign}</span>
         </div>

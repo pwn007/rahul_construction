@@ -43,7 +43,7 @@ const TYPE_TO_DEVELOPMENT: Record<string, DevelopmentType> = {
    2026), in the site's fonts; a red line for a field that failed. */
 const field =
   'w-full border-0 border-b border-navy-800/25 bg-transparent px-0 pb-[calc(0.6*var(--ht-vw))] pt-[calc(0.3*var(--ht-vw))] text-[calc(1.2*var(--ht-vw))] text-navy-800 outline-none transition-colors duration-200 placeholder:font-light placeholder:text-navy-800/40 hover:border-navy-800/50 focus:border-cyan-500 focus:shadow-[0_1px_0_0_#00BBEE] aria-[invalid=true]:border-[#dc2626] max-lg:pb-2 max-lg:pt-1 max-lg:text-[0.9375rem]';
-const lab = 'mb-[calc(0.4*var(--ht-vw))] block font-[Poppins] text-[calc(0.85*var(--ht-vw))] uppercase tracking-[0.14em] text-navy-800 max-lg:mb-1 max-lg:text-[11px]';
+const lab = 'mb-[calc(0.4*var(--ht-vw))] block font-[Poppins] text-[max(11px,calc(0.9*var(--ht-vw)))] uppercase tracking-[0.14em] text-navy-800 max-lg:mb-1 max-lg:text-[11px]';
 
 /**
  * The design's "Why Neetu Archstone" band and its form — a real lead since
@@ -118,7 +118,7 @@ export function Consultation() {
         {options.map((o) => (
           <label key={o} className="cursor-pointer">
             <input type="radio" value={o} {...register(name)} className="peer sr-only" />
-            <span className="inline-flex items-center rounded-full border border-navy-800/20 bg-white px-[calc(1.1*var(--ht-vw))] py-[calc(0.55*var(--ht-vw))] text-[calc(0.95*var(--ht-vw))] text-navy-800/80 transition-colors duration-200 hover:border-navy-800/50 peer-checked:border-navy-800 peer-checked:bg-navy-800 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-cyan-500 peer-focus-visible:ring-offset-2 max-lg:px-3.5 max-lg:py-2 max-lg:text-[0.8125rem]">
+            <span className="inline-flex items-center rounded-full border border-navy-800/20 bg-white px-[calc(1.1*var(--ht-vw))] py-[calc(0.55*var(--ht-vw))] text-[max(12px,calc(0.95*var(--ht-vw)))] text-navy-800/80 transition-colors duration-200 hover:border-navy-800/50 peer-checked:border-navy-800 peer-checked:bg-navy-800 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-cyan-500 peer-focus-visible:ring-offset-2 max-lg:px-3.5 max-lg:py-2 max-lg:text-[0.8125rem]">
               {o}
             </span>
           </label>

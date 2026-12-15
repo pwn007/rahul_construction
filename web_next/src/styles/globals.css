@@ -3866,3 +3866,8 @@ html.snapnav-stage [data-nav-surface] {
 .ht-tm-card {
   background: radial-gradient(120% 100% at 50% 0%, #ffffff 0%, #f5f8fc 70%, #eef3fa 100%);
 }
+
+/* Hero scroll cue (template/Hero.tsx, 15 Dec 2026): a short cyan run down a hairline. */
+@keyframes ht-scroll-run { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+.ht-scroll-cue__run { animation: ht-scroll-run 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@media (prefers-reduced-motion: reduce) { .ht-scroll-cue__run { animation: none; } }
