@@ -1,243 +1,260 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { getLenis } from '@/hooks/useLenis';
 import { cn } from '@/lib/cn';
 import { WORKFLOW } from './content';
-import { Eyebrow } from './reveal';
+import { Eyebrow, Reveal } from './reveal';
 import { WorkflowScene } from './WorkflowScene';
 
 /**
- * How we work (6 Dec 2026), laid out like the journey section on
- * reidiusinfra.in at the user's request, in our words, colours and fonts.
+ * How we work — panorama panels (19 Dec 2026; the user picked "B" from three
+ * working demos after the scroll-pinned versions all read too close to
+ * reidiusinfra.in).
  *
- * The band is tall and its panel stays pinned while the page scrolls past it
- * (plain `position: sticky` — the page's own scroll, nothing captured). Its
- * height is in dvh, so on an iPhone it follows Safari's bars (svh left a band). Every
- * step has three points and each point gets an equal slice of that scroll: its
- * bar fills as you go, the next point takes over, and after the third the next
- * step opens. A step's title jumps the page to it.
+ * The whole journey at once: six slim panels side by side, each the same plot
+ * at one stage, so left to right the ground turns into a home. The open panel
+ * widens to show its render whole and its step (flow, title, points); hover,
+ * click, Enter / Space or focus opens a panel. Phones get the same idea as an
+ * accordion: a row per step with a thumbnail, one open at a time. (Its
+ * closing "Book free consultation" button was taken out, user, 19 Dec 2026 —
+ * the form is the very next band.)
  *
- * Desktop: the steps on the left, the picture on the right on an iso grid.
- * Phones: heading, picture, then the steps as cards that slide sideways.
- *
- * The picture is the step's render from `WORKFLOW.steps[].images` (one per
- * point, or one for the step) once they are supplied; until then it is the
- * drawn model of the house (WorkflowScene), which builds step by step.
+ * Nothing here is driven by the scroll. Pictures are `WORKFLOW.steps[].images`;
+ * a step without one shows the drawn model (WorkflowScene).
  */
-
-/** Scroll per point, in px. 18 points ≈ the reference's length. */
-const SLICE = 260;
-
 export function Workflow() {
   const steps = WORKFLOW.steps;
-  const total = steps.length * 3;
-  const [at, setAt] = useState(0);
-  const ref = useRef<HTMLElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
-  const atRef = useRef(0);
-
-  useEffect(() => {
-    let raf = 0;
-    const measure = () => {
-      raf = 0;
-      const el = ref.current;
-      const pin = panel.current;
-      if (!el || !pin) return;
-      const top = parseFloat(getComputedStyle(pin).top) || 0;
-      const span = el.offsetHeight - pin.offsetHeight;
-      const p = span > 0 ? Math.min(Math.max((top - el.getBoundingClientRect().top) / span, 0), 0.99999) : 0;
-      const x = p * total;
-      const k = Math.floor(x);
-      el.style.setProperty('--wf-frac', String(x - k));
-      if (k !== atRef.current) {
-        atRef.current = k;
-        setAt(k);
-      }
-    };
-    const on = () => {
-      if (!raf) raf = requestAnimationFrame(measure);
-    };
-    measure();
-    window.addEventListener('scroll', on, { passive: true });
-    window.addEventListener('resize', on);
-    return () => {
-      window.removeEventListener('scroll', on);
-      window.removeEventListener('resize', on);
-      cancelAnimationFrame(raf);
-    };
-  }, [total]);
-
-  const stage = Math.floor(at / 3);
-  const point = at % 3;
-  const step = steps[stage]!;
+  const n = steps.length;
+  const [open, setOpen] = useState(0);
+  const rows = useRef<(HTMLLIElement | null)[]>([]);
   const num = (i: number) => String(i + 1).padStart(2, '0');
+  const go = (i: number) => setOpen(Math.min(Math.max(i, 0), n - 1));
 
-  /* A step's title takes the page to the start of that step's scroll. */
-  const jump = (i: number) => {
-    const el = ref.current;
-    const pin = panel.current;
-    if (!el || !pin) return;
-    const top = parseFloat(getComputedStyle(pin).top) || 0;
-    const span = el.offsetHeight - pin.offsetHeight;
-    const y = el.getBoundingClientRect().top + window.scrollY - top + (span * i * 3) / total + 2;
-    const lenis = getLenis();
-    if (lenis) lenis.scrollTo(y, { duration: 1 });
-    else window.scrollTo({ top: y, behavior: 'smooth' });
+  /* Phones: open another step and bring its row to the top of the screen, once
+     the row above has finished folding away. */
+  const goRow = (i: number) => {
+    const next = Math.min(Math.max(i, 0), n - 1);
+    setOpen(next);
+    window.setTimeout(() => {
+      const el = rows.current[next];
+      if (!el) return;
+      const y = el.getBoundingClientRect().top + window.scrollY - 64 - 12;
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(y, { duration: 0.8 });
+      else window.scrollTo({ top: y, behavior: 'smooth' });
+    }, 520);
   };
 
-  /* A point's bar: full once passed, filling with the scroll while it is the one. */
-  const bar = (i: number, j: number) => {
-    const done = i < stage || (i === stage && j < point);
-    const live = i === stage && j === point;
-    return (
-      <span aria-hidden className="absolute inset-y-0 left-0 w-[3px] bg-navy-800/10">
-        <span
-          className="absolute inset-0 origin-top bg-navy-800"
-          style={{ transform: done ? 'none' : live ? 'scaleY(var(--wf-frac, 0))' : 'scaleY(0)' }}
-        />
-      </span>
+  const picture = (i: number, className: string) => {
+    const s = steps[i]!;
+    return s.images?.[0] ? (
+      <img src={s.images[0]} alt="" loading="lazy" draggable={false} className={cn('mix-blend-multiply', className)} />
+    ) : (
+      <div className={className}>
+        <WorkflowScene active={i} label={`Step ${num(i)}, ${s.title}: ${s.scene}`} />
+      </div>
     );
   };
 
-  const picture = (
-    /* Every layer is pinned to the box (absolute, inset 0): iOS Safari sized a
-       grid-placed image by its own height and let it spill over the cards. */
-    <div className="absolute inset-0">
-      {steps.map((s, i) => {
-        const src = s.images?.[i === stage ? point : 0] ?? s.images?.[0];
-        return src ? (
-          <img
-            key={s.step}
-            src={src}
-            alt={i === stage ? `${s.title}: ${s.scene}` : ''}
-            aria-hidden={i !== stage}
-            loading="lazy"
-            /* `multiply`: the renders' white ground drops out and the pane's grid
-               shows round the house, as on a cut-out. */
-            className={cn('absolute inset-0 h-full w-full object-contain mix-blend-multiply transition-opacity duration-700', i === stage ? 'opacity-100' : 'opacity-0')}
-          />
-        ) : null;
-      })}
-      {!step.images?.length && (
-        <div className="absolute inset-0">
-          <WorkflowScene active={stage} label={`Step ${num(stage)}, ${step.title}: ${step.scene}`} />
-        </div>
-      )}
-    </div>
+  const points = (i: number) => (
+    <ul className="mt-[calc(0.8*var(--ht-vw))] space-y-[calc(0.45*var(--ht-vw))] text-[max(12px,calc(1.05*var(--ht-vw)))] leading-snug text-navy-800/80 max-lg:mt-3 max-lg:space-y-1.5 max-lg:text-[0.875rem]">
+      {steps[i]!.points.map((pt) => (
+        <li key={pt} className="flex items-start gap-[calc(0.7*var(--ht-vw))] max-lg:gap-2.5">
+          <span aria-hidden className="mt-[0.1em] grid size-[1.25em] shrink-0 place-items-center rounded-full bg-cyan-500/15 text-cyan-700">
+            <svg viewBox="0 0 16 16" className="size-[0.78em]" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+            </svg>
+          </span>
+          {pt}
+        </li>
+      ))}
+    </ul>
   );
+
+  const keys = (i: number) => (e: KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setOpen(i);
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      (e.currentTarget.parentElement?.children[Math.min(i + 1, n - 1)] as HTMLElement | undefined)?.focus();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      (e.currentTarget.parentElement?.children[Math.max(i - 1, 0)] as HTMLElement | undefined)?.focus();
+    }
+  };
 
   return (
     <section
-      ref={ref}
       id="how-we-work"
       data-section="how-we-work"
       aria-labelledby="wf-h"
-      className="wf-ground relative mt-[calc(5*var(--ht-vw))] overflow-x-clip text-navy-800 max-lg:mt-12"
-      style={{ height: `calc(100dvh + ${total * SLICE}px)` } as CSSProperties}
+      className="wf-ground mt-[calc(5*var(--ht-vw))] py-[calc(5*var(--ht-vw))] text-navy-800 max-lg:mt-12 max-lg:py-12"
     >
-      <div
-        ref={panel}
-        className="sticky top-16 flex h-[calc(100dvh-4rem)] flex-col overflow-hidden lg:top-[calc(6.5*var(--ht-vw))] lg:grid lg:h-[calc(100dvh-6.5*var(--ht-vw))] lg:grid-cols-2"
-      >
-        {/* ── Desktop: the steps, starting on the page's content edge
-            (a grid column's % padding is of the column, half the band). */}
-        <div className="hidden flex-col justify-center py-[calc(3*var(--ht-vw))] pr-[calc(4*var(--ht-vw))] lg:flex lg:pl-[calc((200%-100*var(--ht-vw))/2+3*var(--ht-vw))]">
-          <Eyebrow>{WORKFLOW.eyebrow}</Eyebrow>
-          <h2 id="wf-h" className="mt-[calc(0.9*var(--ht-vw))] text-[calc(3.1*var(--ht-vw))] font-bold leading-tight">
-            {WORKFLOW.title[0]}
-            <br />
-            <span className="text-cyan-500">{WORKFLOW.title[1]}</span>
-          </h2>
-          <ol className="mt-[calc(2.4*var(--ht-vw))] border-t border-navy-800/10">
-            {steps.map((s, i) => {
-              const on = i === stage;
-              return (
-                <li key={s.step} className="border-b border-navy-800/10">
-                  <button
-                    type="button"
-                    onClick={() => jump(i)}
-                    aria-current={on ? 'step' : undefined}
-                    className="group flex w-full items-baseline gap-[calc(1*var(--ht-vw))] py-[calc(0.9*var(--ht-vw))] text-left"
+      <div className="ht-frame">
+        <div className="mx-[3%] max-lg:mx-5">
+          <Reveal>
+            <Eyebrow>{WORKFLOW.eyebrow}</Eyebrow>
+            <h2 id="wf-h" className="mt-[calc(0.9*var(--ht-vw))] text-[calc(3.1*var(--ht-vw))] font-bold leading-tight max-lg:mt-3 max-lg:text-[1.625rem]">
+              {WORKFLOW.title[0]}
+              <span className="text-cyan-500">{WORKFLOW.title[1]}</span>
+            </h2>
+          </Reveal>
+
+          <Reveal delay={120}>
+            {/* ── Desktop: the panorama. */}
+            <div role="list" className="mt-[calc(3*var(--ht-vw))] hidden h-[calc(40*var(--ht-vw))] gap-[calc(0.8*var(--ht-vw))] lg:flex">
+              {steps.map((s, i) => {
+                const on = i === open;
+                return (
+                  <div
+                    key={s.step}
+                    role="listitem"
+                    tabIndex={0}
+                    aria-expanded={on}
+                    aria-label={`Step ${i + 1}: ${s.title}`}
+                    onMouseEnter={() => setOpen(i)}
+                    onFocus={() => setOpen(i)}
+                    onClick={() => setOpen(i)}
+                    onKeyDown={keys(i)}
+                    className={cn(
+                      'relative min-w-0 cursor-pointer overflow-hidden rounded-[calc(1.6*var(--ht-vw))] border border-navy-800/[0.06] outline-none transition-[flex-grow,background-color,box-shadow] duration-[600ms] ease-[cubic-bezier(.16,1,.3,1)] focus-visible:ring-2 focus-visible:ring-cyan-500',
+                      on ? 'grow-[5.2] bg-white shadow-[0_30px_60px_-34px_rgba(3,9,78,.4)]' : 'grow bg-[linear-gradient(160deg,#eaf3fb,#ffffff)] hover:bg-white',
+                    )}
+                    style={{ flexBasis: 0 }}
                   >
-                    <span className={cn('font-[Poppins] text-[max(11px,calc(0.95*var(--ht-vw)))] transition-colors duration-300', on ? 'text-cyan-600' : 'text-navy-800/35')}>{num(i)}</span>
-                    <span className={cn('text-[calc(1.55*var(--ht-vw))] font-semibold leading-tight transition-colors duration-300', on ? 'text-navy-800' : 'text-navy-800/45 group-hover:text-navy-800/75')}>
+                    {picture(i, 'pointer-events-none absolute left-1/2 top-[4%] h-[62%] w-auto max-w-none -translate-x-1/2')}
+
+                    {/* Closed: the step's name standing up, its number below. */}
+                    <span aria-hidden className={cn('absolute bottom-[calc(4.2*var(--ht-vw))] left-1/2 -translate-x-1/2 rotate-180 whitespace-nowrap text-[max(12px,calc(1.05*var(--ht-vw)))] font-semibold text-navy-800/70 transition-opacity duration-300 [writing-mode:vertical-rl]', on && 'opacity-0')}>
                       {s.title}
                     </span>
-                  </button>
-                  <div className="wf-panel grid" style={{ gridTemplateRows: on ? '1fr' : '0fr' }} aria-hidden={!on}>
-                    <div className="overflow-hidden">
-                      <div className="pb-[calc(1.2*var(--ht-vw))] pl-[calc(2.5*var(--ht-vw))]">
-                        <p className="-mt-[calc(0.4*var(--ht-vw))] text-[calc(1.1*var(--ht-vw))] text-navy-800/55">{s.flow.join(' → ')}</p>
-                        <ul className="mt-[calc(1*var(--ht-vw))] border-t border-navy-800/10 pt-[calc(1*var(--ht-vw))]">
-                          {s.points.map((pt, j) => (
-                            <li
-                              key={pt}
-                              className={cn(
-                                'relative py-[calc(0.55*var(--ht-vw))] pl-[calc(1.6*var(--ht-vw))] text-[calc(1.12*var(--ht-vw))] transition-colors duration-300',
-                                on && j === point ? 'text-navy-800' : 'text-navy-800/60',
-                              )}
-                            >
-                              {bar(i, j)}
-                              {pt}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                    <span aria-hidden className={cn('absolute bottom-[calc(1.6*var(--ht-vw))] left-1/2 -translate-x-1/2 font-[Poppins] text-[max(13px,calc(1.2*var(--ht-vw)))] font-semibold text-cyan-700 transition-opacity duration-300', on && 'opacity-0')}>
+                      {num(i)}
+                    </span>
+
+                    {/* Open: the step. */}
+                    <div aria-hidden={!on} className={cn('absolute inset-x-[calc(2.2*var(--ht-vw))] bottom-[calc(2*var(--ht-vw))] transition-[opacity,transform] duration-500', on ? 'translate-y-0 opacity-100 delay-150' : 'pointer-events-none translate-y-2.5 opacity-0')}>
+                      <p className="font-[Poppins] text-[max(11px,calc(0.9*var(--ht-vw)))] font-semibold uppercase tracking-[0.16em] text-cyan-700">
+                        {num(i)} · {s.flow.join(' · ')}
+                      </p>
+                      <h3 className="mt-[calc(0.3*var(--ht-vw))] whitespace-nowrap text-[calc(1.9*var(--ht-vw))] font-bold leading-tight text-navy-800">{s.title}</h3>
+                      {points(i)}
                     </div>
                   </div>
-                </li>
-              );
-            })}
-          </ol>
-        </div>
+                );
+              })}
+            </div>
 
-        {/* ── Phones: the heading first. */}
-        <div className="px-5 pt-8 lg:hidden">
-          <Eyebrow>{WORKFLOW.eyebrow}</Eyebrow>
-          {/* A real heading on phones too (the desktop h2 is display:none here). */}
-          <h2 className="mt-3 text-[1.625rem] font-bold leading-tight">
-            {WORKFLOW.title[0]}
-            <span className="text-cyan-500">{WORKFLOW.title[1]}</span>
-          </h2>
-        </div>
-
-        {/* ── The picture, on its iso grid. */}
-        <div className="wf-pane relative min-h-0 flex-1 max-lg:mt-4 max-lg:border-y max-lg:border-navy-800/10 lg:border-l lg:border-navy-800/10">
-          <div className="absolute inset-x-2 inset-y-3 lg:inset-[8%]">{picture}</div>
-        </div>
-
-        {/* ── Phones: the steps as cards, sliding sideways with the scroll. */}
-        <div className="shrink-0 overflow-hidden pb-5 pt-4 lg:hidden">
-          <ol className="flex gap-3 px-5 transition-transform duration-500 ease-out" style={{ transform: `translateX(calc(${-stage} * (84vw - 2.5rem + 0.75rem)))` }}>
-            {steps.map((s, i) => {
-              const on = i === stage;
-              return (
-                <li key={s.step} aria-current={on ? 'step' : undefined} className={cn('w-[calc(84vw-2.5rem)] shrink-0 transition-opacity duration-500', on ? 'opacity-100' : i < stage ? 'opacity-0' : 'opacity-40')}>
-                  <button type="button" onClick={() => jump(i)} className="block w-full text-left">
-                    <span className="font-[Poppins] text-xs text-cyan-600">{num(i)}</span>
-                    <span className="mt-0.5 block text-lg font-semibold leading-tight">{s.title}</span>
-                    <span className="mt-1 block text-[0.8125rem] text-navy-800/55">{s.flow.join(' → ')}</span>
-                  </button>
-                  <span aria-hidden className="relative mt-3 block h-[3px] bg-navy-800/10">
+            {/* ── Desktop: the journey's controls — progress, where you are, back / next. */}
+            <div className="mt-[calc(2*var(--ht-vw))] hidden items-center gap-[calc(2*var(--ht-vw))] lg:flex">
+              <div className="flex items-center gap-[calc(0.3*var(--ht-vw))]">
+                {steps.map((s, i) => (
+                  <button
+                    key={s.step}
+                    type="button"
+                    onClick={() => go(i)}
+                    aria-label={`Step ${i + 1}: ${s.title}`}
+                    aria-current={i === open ? 'step' : undefined}
+                    className="group grid h-6 min-w-6 place-items-center px-1"
+                  >
                     <span
-                      className="absolute inset-0 origin-left bg-navy-800"
-                      style={{ transform: i < stage ? 'none' : on ? `scaleX(calc((${point} + var(--wf-frac, 0)) / 3))` : 'scaleX(0)' }}
+                      aria-hidden
+                      className={cn(
+                        'block h-[calc(0.6*var(--ht-vw))] rounded-full transition-all duration-300',
+                        i === open ? 'w-[calc(2.8*var(--ht-vw))] bg-cyan-500' : i < open ? 'w-[calc(0.6*var(--ht-vw))] bg-cyan-500/50' : 'w-[calc(0.6*var(--ht-vw))] bg-navy-800/20 group-hover:bg-navy-800/40',
+                      )}
                     />
-                  </span>
-                  <ul className="mt-2.5 space-y-1.5 text-[0.875rem] leading-snug">
-                    {s.points.map((pt, j) => (
-                      <li key={pt} className={cn('transition-colors duration-300', on && j === point ? 'text-navy-800' : 'text-navy-800/50')}>
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              );
-            })}
-          </ol>
+                  </button>
+                ))}
+              </div>
+              <p aria-live="polite" className="flex-1 font-[Poppins] text-[max(12px,calc(1*var(--ht-vw)))] text-navy-800/60">
+                <span className="font-semibold text-cyan-700">
+                  {num(open)} / {num(n - 1)}
+                </span>
+                <span className="mx-2 text-navy-800/25">·</span>
+                <span className="font-semibold text-navy-800">{steps[open]!.title}</span>
+              </p>
+              <div className="flex gap-[calc(0.8*var(--ht-vw))]">
+                <StepArrow dir={-1} disabled={open === 0} onClick={() => go(open - 1)} />
+                <StepArrow dir={1} disabled={open === n - 1} onClick={() => go(open + 1)} />
+              </div>
+            </div>
+
+            {/* ── Phones: the same steps as an accordion, one open at a time. */}
+            <ol className="mt-8 space-y-3 lg:hidden">
+              {steps.map((s, i) => {
+                const on = i === open;
+                return (
+                  <li key={s.step} ref={(el) => void (rows.current[i] = el)} className={cn('overflow-hidden rounded-2xl border border-navy-800/[0.06] transition-colors duration-300', on ? 'bg-white shadow-[0_24px_50px_-30px_rgba(3,9,78,.4)]' : 'bg-white/70')}>
+                    <button type="button" aria-expanded={on} onClick={() => setOpen(i)} className="flex w-full items-center gap-3 px-4 py-3 text-left">
+                      <span className="font-[Poppins] text-sm font-semibold text-cyan-700">{num(i)}</span>
+                      <span className="flex-1 text-base font-semibold leading-tight text-navy-800">{s.title}</span>
+                      <span aria-hidden className={cn('relative h-11 w-16 shrink-0 overflow-hidden rounded-lg bg-[#f5f8fc] transition-opacity duration-300', on && 'opacity-0')}>
+                        {picture(i, 'absolute inset-0 h-full w-full object-contain')}
+                      </span>
+                    </button>
+                    <div className="grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.16,1,.3,1)]" style={{ gridTemplateRows: on ? '1fr' : '0fr' }} aria-hidden={!on}>
+                      <div className="overflow-hidden">
+                        <div className="px-4 pb-5">
+                          <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-[linear-gradient(135deg,#eaf3fb,#ffffff)]">
+                            {picture(i, 'absolute inset-[3%] h-[94%] w-[94%] object-contain')}
+                          </div>
+                          <p className="mt-3 font-[Poppins] text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-700">{s.flow.join(' · ')}</p>
+                          {points(i)}
+                          {/* Walk the journey from here. */}
+                          <div className="mt-5 flex items-center justify-between gap-3">
+                            <button
+                              type="button"
+                              onClick={() => goRow(i - 1)}
+                              disabled={i === 0}
+                              tabIndex={on ? 0 : -1}
+                              className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 font-[Poppins] text-[13px] font-medium text-navy-800/70 disabled:invisible"
+                            >
+                              <span aria-hidden>←</span> Previous
+                            </button>
+                            <span className="font-[Poppins] text-xs text-navy-800/45">
+                              {num(i)} / {num(n - 1)}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => goRow(i + 1)}
+                              disabled={i === n - 1}
+                              tabIndex={on ? 0 : -1}
+                              className="inline-flex h-10 items-center gap-1.5 rounded-full bg-navy-800 px-4 font-[Poppins] text-[13px] font-medium text-white disabled:invisible"
+                            >
+                              Next step <span aria-hidden>→</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+
+          </Reveal>
         </div>
       </div>
     </section>
+  );
+}
+
+/** Round back / next buttons, the same as the reviews' arrows. They stop at either end. */
+function StepArrow({ dir, disabled, onClick }: { dir: 1 | -1; disabled: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={dir < 0 ? 'Previous step' : 'Next step'}
+      disabled={disabled}
+      onClick={onClick}
+      className="grid size-[calc(4*var(--ht-vw))] place-items-center rounded-full border border-navy-800/15 bg-white text-navy-800 shadow-[0_8px_20px_-12px_rgba(3,9,78,.35)] transition-colors duration-300 hover:border-navy-800 hover:bg-navy-800 hover:text-white disabled:pointer-events-none disabled:opacity-35"
+    >
+      <svg viewBox="0 0 16 16" className="size-[calc(1.3*var(--ht-vw))]" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d={dir < 0 ? 'M10 3 5 8l5 5' : 'M6 3l5 5-5 5'} />
+      </svg>
+    </button>
   );
 }

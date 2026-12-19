@@ -3812,12 +3812,6 @@ html.snapnav-stage [data-nav-surface] {
    picture's pane on a wide iso grid (the reference's look, in our navy), and
    the model's layers coming in step by step. */
 .wf-ground { background-color: #f5f8fc; }
-.wf-pane {
-  background-color: #fff;
-  background-image: linear-gradient(30deg, transparent calc(50% - 0.5px), rgba(3, 9, 78, 0.07) calc(50% - 0.5px), rgba(3, 9, 78, 0.07) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
-    linear-gradient(150deg, transparent calc(50% - 0.5px), rgba(3, 9, 78, 0.07) calc(50% - 0.5px), rgba(3, 9, 78, 0.07) calc(50% + 0.5px), transparent calc(50% + 0.5px));
-  background-size: 140px 81px;
-}
 .wf-l {
   opacity: 0;
   transform: translateY(-14px);
@@ -3855,9 +3849,8 @@ html.snapnav-stage [data-nav-surface] {
 .wf-wave { animation: wf-wave 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * 0.25s); }
 @keyframes wf-blink { 50% { opacity: 0.2; } }
 .wf-blink { animation: wf-blink 1s steps(1) infinite; }
-.wf-panel { transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
 @media (prefers-reduced-motion: reduce) {
-  .wf-l, .wf-rise, .wf-panel, .wf-hot-line { transition: none; }
+  .wf-l, .wf-rise, .wf-hot-line { transition: none; }
   .wf-bob, .wf-wave, .wf-blink { animation: none; }
 }
 
