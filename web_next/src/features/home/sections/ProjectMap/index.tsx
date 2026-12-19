@@ -211,7 +211,7 @@ export function ProjectMapChapter() {
             <p className="map-dotname" data-on={whispered ? '' : undefined} aria-hidden>
               {whispered}
             </p>
-            <Eyebrow className="text-white">{SELECTED_WORK.eyebrow}</Eyebrow>
+            <Eyebrow dark>{SELECTED_WORK.eyebrow}</Eyebrow>
             <h2 id="projects-h" className="mt-[calc(0.9*var(--ht-vw))] text-[calc(3.1*var(--ht-vw))] font-bold leading-tight text-white max-lg:mt-3 max-lg:text-[1.625rem]">
               {heading.map((line, i) => (
                 <span key={i} className={typeof line === 'string' ? undefined : 'text-cyan-500'}>

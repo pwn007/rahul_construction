@@ -63,18 +63,27 @@ export function Reveal({ children, delay = 0, className }: { children: ReactNode
   );
 }
 
-/** The client's section label: a short cyan rule, then the words. Their class has
-    no phone size (1.05vw is 4px on a phone); 12px is their other small labels'. */
-export function Eyebrow({ children, light, className }: { children: ReactNode; light?: boolean; className?: string }) {
+/**
+ * The home page's section label, since 19 Dec 2026 (client picked "B — brand
+ * slash" from five options): the logo's two skewed blocks, cyan then navy,
+ * before the words in semibold deep cyan (#027797, 5.2:1 on white) capitals.
+ * The type size is the old one (13px on desktop, 12px on phones), so the
+ * headings keep their balance. `dark` is the same mark for a dark ground (the
+ * project map): light cyan words and a white second block.
+ */
+export function Eyebrow({ children, dark, className }: { children: ReactNode; dark?: boolean; className?: string }) {
   return (
     <p
       className={cn(
-        'flex items-center gap-1 font-[Poppins] text-[max(12px,calc(1.05*var(--ht-vw)))] tracking-[0.15em] text-navy-800 max-lg:text-xs',
-        light && 'font-light',
+        'inline-flex w-fit items-center gap-[0.75em] font-[Poppins] text-[max(12px,calc(1.05*var(--ht-vw)))] font-semibold leading-none tracking-[0.2em] max-lg:text-xs',
+        dark ? 'text-[#7fdcf6]' : 'text-cyan-700',
         className,
       )}
     >
-      <span className="inline-block h-px w-3 bg-cyan-500" />
+      <span aria-hidden className="inline-flex shrink-0 items-center">
+        <i className="block h-[1.25em] w-[0.62em] -skew-y-[30deg] bg-cyan-500" />
+        <i className={cn('ml-[0.12em] block h-[1.25em] w-[0.62em] -skew-y-[30deg]', dark ? 'bg-white' : 'bg-navy-800')} />
+      </span>
       {children}
     </p>
   );
