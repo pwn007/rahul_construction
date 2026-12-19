@@ -195,10 +195,11 @@ export function Workflow() {
         {/* ── Phones: the heading first. */}
         <div className="px-5 pt-8 lg:hidden">
           <Eyebrow>{WORKFLOW.eyebrow}</Eyebrow>
-          <p aria-hidden className="mt-2 text-[1.5rem] font-bold leading-tight">
+          {/* A real heading on phones too (the desktop h2 is display:none here). */}
+          <h2 className="mt-3 text-[1.625rem] font-bold leading-tight">
             {WORKFLOW.title[0]}
             <span className="text-cyan-500">{WORKFLOW.title[1]}</span>
-          </p>
+          </h2>
         </div>
 
         {/* ── The picture, on its iso grid. */}

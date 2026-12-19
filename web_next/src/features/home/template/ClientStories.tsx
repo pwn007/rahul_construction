@@ -92,7 +92,7 @@ export function ClientStories() {
   if (!n) return null;
 
   return (
-    <section data-section="client-stories" id="client-stories" aria-label="Client stories" className="relative overflow-hidden py-[120px] max-lg:py-[76px]">
+    <section data-section="client-stories" id="client-stories" aria-label="Client stories" className="relative overflow-hidden pb-[calc(4*var(--ht-vw))] pt-[calc(5*var(--ht-vw))] max-lg:pb-8 max-lg:pt-12">
       {/* Only the label (3 Dec 2026, client): the concept's heading "Stories from
           finished homes." and its lede were taken out. Since 6 Dec 2026 it is the
           page's own label (cyan rule + capitals), not the concept's skewed cube:

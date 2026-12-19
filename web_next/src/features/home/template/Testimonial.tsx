@@ -47,7 +47,7 @@ export function Testimonial() {
 
   return (
     <div className="ht-frame">
-      <section data-section="testimonial" aria-labelledby="tm-h" className="mx-[3%] pb-[calc(6*var(--ht-vw))] max-lg:mx-5 max-lg:pb-12">
+      <section data-section="testimonial" aria-labelledby="tm-h" className="mx-[3%] pb-[calc(5*var(--ht-vw))] pt-[calc(5*var(--ht-vw))] max-lg:mx-5 max-lg:pb-12 max-lg:pt-12">
         <Reveal>
           <div className="ht-tm-card relative rounded-[calc(1.6*var(--ht-vw))] border border-navy-800/10 px-[calc(8*var(--ht-vw))] pb-[calc(3.6*var(--ht-vw))] pt-[calc(4.4*var(--ht-vw))] max-lg:rounded-2xl max-lg:px-4 max-lg:pb-7 max-lg:pt-9">
             <div className="flex justify-center">

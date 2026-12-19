@@ -128,16 +128,16 @@ export function Consultation() {
   );
 
   return (
-    <section data-section="consultation" id="consultation" className="ht-frame scroll-mt-[calc(6.5*var(--ht-vw))] pb-[calc(5*var(--ht-vw))] pt-[calc(5*var(--ht-vw))] max-lg:scroll-mt-16 max-lg:py-14">
+    <section data-section="consultation" id="consultation" className="ht-frame scroll-mt-[calc(6.5*var(--ht-vw))] pb-[calc(5*var(--ht-vw))] pt-[calc(5*var(--ht-vw))] max-lg:scroll-mt-16 max-lg:py-12">
       <div className="mx-[3%] grid gap-x-[calc(4.4*var(--ht-vw))] max-lg:mx-5 max-lg:gap-y-8 lg:grid-cols-[minmax(0,46fr)_minmax(0,54fr)] lg:grid-rows-[auto_1fr]">
         <Reveal className="lg:col-start-2">
           <Eyebrow>{C.eyebrow}</Eyebrow>
-          <h2 className="mt-[calc(0.9*var(--ht-vw))] text-[calc(2.6*var(--ht-vw))] font-normal leading-[1.25] text-navy-800 max-lg:mt-3 max-lg:text-[1.5rem]">
+          <h2 className="mt-[calc(0.9*var(--ht-vw))] text-[calc(3.1*var(--ht-vw))] font-bold leading-tight text-navy-800 max-lg:mt-3 max-lg:text-[1.625rem]">
             {C.title[0]}
             <br />
             <span className="text-cyan-500">{C.title[1]}</span>
           </h2>
-          <p className="mt-[calc(1*var(--ht-vw))] text-[calc(1.3*var(--ht-vw))] text-navy-800/75 max-lg:mt-3 max-lg:text-[0.9375rem]">{C.sub}</p>
+          <p className="mt-[calc(1.4*var(--ht-vw))] text-[calc(1.4*var(--ht-vw))] leading-relaxed text-navy-800/75 max-lg:mt-4 max-lg:text-[0.9375rem] max-lg:leading-[1.65]">{C.sub}</p>
         </Reveal>
         {/* The photo, with the promise over its foot. Fills the column's height
             from lg; on phones a 4:3 frame between the heading and the form,
@@ -202,7 +202,7 @@ export function Consultation() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-[calc(0.4*var(--ht-vw))] flex h-[calc(3.6*var(--ht-vw))] items-center justify-center gap-[calc(0.8*var(--ht-vw))] rounded-full bg-navy-800 text-[calc(1*var(--ht-vw))] font-medium tracking-[0.14em] text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-10px_rgba(3,9,78,.6)] active:translate-y-0 disabled:cursor-progress disabled:opacity-70 max-lg:mt-1 max-lg:h-12 max-lg:gap-2.5 max-lg:text-xs sm:col-span-2"
+              className="mt-[calc(0.4*var(--ht-vw))] flex h-[calc(3.6*var(--ht-vw))] items-center justify-center gap-[calc(0.8*var(--ht-vw))] rounded-full bg-navy-800 font-[Arial,sans-serif] text-[max(12px,calc(1.05*var(--ht-vw)))] font-bold tracking-wide text-white transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-10px_rgba(3,9,78,.6)] active:translate-y-0 disabled:cursor-progress disabled:opacity-70 max-lg:mt-1 max-lg:h-12 max-lg:gap-2.5 max-lg:text-xs sm:col-span-2"
             >
               <span aria-hidden className="size-[calc(0.45*var(--ht-vw))] rounded-full bg-cyan-500 max-lg:size-1.5" />
               {isSubmitting ? 'SENDING…' : C.submit}

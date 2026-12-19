@@ -14,7 +14,7 @@ import { Eyebrow, Reveal } from './reveal';
  */
 export function WhatWeDo() {
   return (
-    <section data-section="services" id="services" className="ht-frame mt-[calc(4.5*var(--ht-vw))] scroll-mt-[calc(6.5*var(--ht-vw))] max-lg:scroll-mt-16">
+    <section data-section="services" id="services" className="ht-frame mt-[calc(5*var(--ht-vw))] scroll-mt-[calc(6.5*var(--ht-vw))] max-lg:mt-12 max-lg:scroll-mt-16">
       <div className="mx-[3%] max-lg:mx-5">
         <Reveal>
           <Eyebrow>{WHAT_WE_DO.eyebrow}</Eyebrow>
@@ -27,7 +27,7 @@ export function WhatWeDo() {
         <div className="mt-[calc(3.2*var(--ht-vw))] grid gap-3 max-lg:mt-8 md:grid-cols-2">
           {WHAT_WE_DO.cards.map((card, i) => (
             <Reveal key={card.title} delay={(i % 2) * 120}>
-              <div className="ht-service-card group relative isolate flex h-full min-h-[calc(44*var(--ht-vw))] flex-col items-center overflow-hidden rounded-none bg-[#f8fafc] px-[4%] pt-[calc(3.4*var(--ht-vw))] text-center max-md:min-h-0 max-md:pt-8">
+              <div className="ht-service-card group relative isolate flex h-full min-h-[calc(44*var(--ht-vw))] flex-col items-center overflow-hidden rounded-[calc(1.6*var(--ht-vw))] bg-[#f8fafc] max-lg:rounded-2xl px-[4%] pt-[calc(3.4*var(--ht-vw))] text-center max-md:min-h-0 max-md:pt-8">
                 <h3 className="text-[calc(2.4*var(--ht-vw))] font-semibold tracking-tight text-navy-800 max-lg:text-xl">{card.title}</h3>
                 <p className="mt-[calc(0.6*var(--ht-vw))] max-w-[80%] text-[calc(1.4*var(--ht-vw))] leading-snug text-navy-800/75 max-lg:text-[0.875rem]">{card.tagline}</p>
                 <ul className="mt-[calc(1.2*var(--ht-vw))] text-[max(11px,calc(1.05*var(--ht-vw)))] uppercase leading-[1.8] tracking-wide text-navy-800/60 max-lg:text-[11px]">

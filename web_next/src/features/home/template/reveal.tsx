@@ -75,7 +75,7 @@ export function Eyebrow({ children, dark, className }: { children: ReactNode; da
   return (
     <p
       className={cn(
-        'inline-flex w-fit items-center gap-[0.75em] font-[Poppins] text-[max(12px,calc(1.05*var(--ht-vw)))] font-semibold leading-none tracking-[0.2em] max-lg:text-xs',
+        'flex w-fit items-center gap-[0.75em] pb-[calc(0.5*var(--ht-vw))] font-[Poppins] max-lg:pb-1 text-[max(12px,calc(1.05*var(--ht-vw)))] font-semibold leading-none tracking-[0.2em] max-lg:text-xs',
         dark ? 'text-[#7fdcf6]' : 'text-cyan-700',
         className,
       )}

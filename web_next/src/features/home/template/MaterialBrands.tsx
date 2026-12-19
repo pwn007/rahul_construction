@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from 'react';
 import { BRANDS } from './content';
-import { Reveal } from './reveal';
+import { Eyebrow, Reveal } from './reveal';
 
 /* One lap of the belt is every logo once (21 since 6 Dec 2026), always wider
    than the content box, so the seam never shows. The belt keeps the pace it had
@@ -20,10 +20,13 @@ const SECONDS_PER_CARD = 5;
  */
 export function MaterialBrands() {
   return (
-    <section data-section="brands" className="mt-[calc(3*var(--ht-vw))] border-t border-black/5 pb-[calc(3.4*var(--ht-vw))] pt-[calc(3.4*var(--ht-vw))]">
+    <section data-section="brands" className="border-t border-black/5 pb-[calc(5*var(--ht-vw))] pt-[calc(4*var(--ht-vw))] max-lg:pb-12 max-lg:pt-8">
       <div className="ht-frame">
         <Reveal>
-          <p className="text-center text-[calc(1.2*var(--ht-vw))] max-lg:text-xs">{BRANDS.title}</p>
+          <div className="flex justify-center max-lg:mx-5">
+            {/* The longest label: tighter tracking on phones keeps it on one line. */}
+            <Eyebrow className="max-md:tracking-[0.06em] max-[380px]:text-[11px]">{BRANDS.title}</Eyebrow>
+          </div>
         </Reveal>
         <Reveal delay={150} className="mx-[3%] mt-[calc(1.8*var(--ht-vw))] max-lg:mx-5 max-lg:mt-5">
           <div className="group overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
